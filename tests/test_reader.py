@@ -9,6 +9,7 @@ from unittest import mock
 from pipeline import build, cache, market
 from pipeline.build import dsex_block, problems_in, reorder, sister, unpriced, wrong_prices
 from pipeline import live
+from pipeline.clock import next_run, reports_due
 from pipeline.live import read_home, read_prices, trading
 from pipeline.names import govt_name, match
 from pipeline.parse import number, parse
@@ -199,8 +200,29 @@ class Corrections(unittest.TestCase):
         mark = hashlib.sha1(b"first").hexdigest()[:16]
         self.assertEqual(self.collect(["a.pdf"], {"a.pdf": b"first"}, mark)[0], [])
         read, entry = self.collect(["a.pdf"], {"a.pdf": b"corrected"}, mark)
-        self.assertEqual((read, entry["ok"]), (["a.pdf"], True))  # the accepted figures stay until the new file passes
+        self.assertEqual((read, entry["ok"], entry["mark"]), (["a.pdf"], True, mark))  # the accepted figures stay, and it is tried again tomorrow
         self.assertEqual(self.collect(["a.pdf", "b.pdf"], {"a.pdf": b"first"}, mark)[0], ["b.pdf"])
+
+
+class Clock(unittest.TestCase):
+    WED = lambda self, h, m, d=30: dt.datetime(2026, 12, d, h, m)
+
+    def test_each_run_starts_the_next_through_the_trading_day(self):
+        today = self.WED(11, 5)
+        for now, want in (((8, 40), None), ((8, 46), (10, 1)), ((10, 0), (10, 1)), ((10, 1), (10, 5)), ((11, 7), (11, 10)), ((14, 29), (14, 30)), ((14, 30), (15, 12)), ((15, 12), None), ((21, 0), None)):
+            self.assertEqual(next_run(self.WED(*now), today), want and self.WED(*want), now)
+        self.assertIsNone(next_run(dt.datetime(2027, 1, 1, 11, 0)))  # Friday
+        self.assertIsNotNone(next_run(dt.datetime(2027, 1, 3, 11, 0)))  # Sunday
+        yesterday = self.WED(15, 10, 29)
+        self.assertIsNotNone(next_run(self.WED(10, 30), yesterday))
+        self.assertIsNone(next_run(self.WED(11, 0), yesterday))  # a holiday
+
+    def test_reports_are_looked_for_every_three_hours_and_after_the_close(self):
+        self.assertTrue(reports_due(self.WED(10, 5), None))
+        self.assertFalse(reports_due(self.WED(12, 0), self.WED(9, 17)))
+        self.assertTrue(reports_due(self.WED(12, 7), self.WED(9, 17)))
+        self.assertTrue(reports_due(self.WED(15, 12), self.WED(14, 0)))  # the day's final prices are out
+        self.assertFalse(reports_due(self.WED(15, 25), self.WED(15, 13)))
 
 
 class Prices(unittest.TestCase):

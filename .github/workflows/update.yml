@@ -1,18 +1,25 @@
 name: Update the site
 
-# Prices: every 5 minutes (the fastest GitHub allows) while the Dhaka Stock Exchange is open, Sunday to Thursday, 10:00 to 14:30 in Dhaka.
-# Reports: every 3 hours, checking all fund managers for anything new.
+# Every run works out what is due (pipeline/clock.py): new prices, or a look for new reports as well, about every 3 hours.
+# While the Dhaka Stock Exchange is open (Sunday to Thursday, 10:00 to 14:30 in Dhaka) each run starts the next one,
+# 5 minutes later. The timers below start the day, and take over if that chain is ever broken.
+# GitHub may start timed jobs late, or skip some, when it is busy.
 # To publish without share prices, add the repository variable DSE_DATA with the value "limited"
 # (Settings > Secrets and variables > Actions > Variables).
-# GitHub may start scheduled jobs some minutes late when it is busy.
 on:
   schedule:
+    - cron: "27,42,57 3 * * 0-4"
     - cron: "3-58/5 4-8 * * 0-4"
-    - cron: "10 9 * * 0-4"
+    - cron: "10,25 9 * * 0-4"
     - cron: "17 */3 * * *"
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      auto:
+        description: Only do what is due (used by the site itself)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,18 +32,19 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name != 'schedule' || github.event.schedule == '17 */3 * * *' || vars.DSE_DATA != 'limited'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      until: ${{ steps.clock.outputs.until }}
     env:
       DSE_DATA: ${{ vars.DSE_DATA || 'full' }}
-      # true for the price-only runs, which need no extra software and finish in seconds
-      PRICES_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule != '17 */3 * * *' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -44,35 +52,39 @@ jobs:
       # If the exchange cannot be read this time, the site keeps showing the last prices, with their date and time.
       - name: Keep the last published prices
         if: env.DSE_DATA == 'full'
-        run: curl -sf --max-time 20 "https://${{ github.event.repository.name }}/live.json" -o site/live.json || rm -f site/live.json
+        run: curl -sf --max-time 20 "https://${{ github.event.repository.name }}/live.json?t=$(date +%s)" -o site/live.json || rm -f site/live.json
+
+      - name: Work out what is due
+        id: clock
+        run: python -m pipeline.clock "${{ github.event_name }}" "${{ inputs.auto }}" | tee -a "$GITHUB_OUTPUT"
 
       - name: Refresh prices
         id: prices
-        if: env.PRICES_ONLY == 'true'
+        if: steps.clock.outputs.prices_only == 'true' && env.DSE_DATA == 'full'
         # If the exchange cannot be reached, leave the published site as it is and try again next time.
         run: |
           python -m pipeline.build --offline
           python -m pipeline.live && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "::warning::The exchange could not be read this time"
 
       - name: Remember files already read
-        if: env.PRICES_ONLY != 'true'
+        if: steps.clock.outputs.prices_only != 'true'
         uses: actions/cache@v4
         with:
           path: .cache
           key: reports-${{ github.run_id }}
           restore-keys: reports-
       - name: Install the report reader
-        if: env.PRICES_ONLY != 'true'
+        if: steps.clock.outputs.prices_only != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglib2.0-0
           pip install -q -r requirements.txt
       - name: Check, read and verify reports
-        if: env.PRICES_ONLY != 'true'
+        if: steps.clock.outputs.prices_only != 'true'
         run: |
           python -m unittest discover -s tests
           python -m pipeline.build
       - name: Save what was learned
-        if: env.PRICES_ONLY != 'true'
+        if: steps.clock.outputs.prices_only != 'true'
         run: |
           git config user.name "site-updater"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -80,11 +92,31 @@ jobs:
           git diff --cached --quiet || (git commit -q -m "Update fund and market data" && git pull -q --rebase && git push -q)
 
       - uses: actions/configure-pages@v5
-        if: env.PRICES_ONLY != 'true' || steps.prices.outputs.ok == 'true'
+        if: steps.clock.outputs.prices_only != 'true' || steps.prices.outputs.ok == 'true'
       - uses: actions/upload-pages-artifact@v3
-        if: env.PRICES_ONLY != 'true' || steps.prices.outputs.ok == 'true'
+        if: steps.clock.outputs.prices_only != 'true' || steps.prices.outputs.ok == 'true'
         with:
           path: site
       - id: deploy
-        if: env.PRICES_ONLY != 'true' || steps.prices.outputs.ok == 'true'
+        if: steps.clock.outputs.prices_only != 'true' || steps.prices.outputs.ok == 'true'
         uses: actions/deploy-pages@v4
+
+  next:
+    needs: update
+    if: ${{ !cancelled() && needs.update.outputs.until != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: write
+    steps:
+      - name: Wait, then start the next update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          UNTIL: ${{ needs.update.outputs.until }}
+        run: |
+          left=$(( UNTIL - $(date +%s) ))
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          # a run started by a timer may already be waiting its turn; it carries on from here instead
+          waiting=$(gh run list -R "$REPO" --workflow update.yml --limit 20 --json status --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting")] | length')
+          if [ "$waiting" = 0 ]; then gh workflow run update.yml -R "$REPO" --ref main -f auto=true; fi

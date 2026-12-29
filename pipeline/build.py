@@ -25,6 +25,10 @@ FIRST = "2026-03-31"       # earliest quarter to collect
 ENOUGH = 0.9               # show a new quarter once this share of funds has reported...
 # "full" shows live prices and the daily index. "limited" leaves share prices out and keeps only month-end index values.
 DSE_DATA = os.environ.get("DSE_DATA", "full")
+TOTAL_NOTE = {
+    "cost": "This report prints the fund’s grand total at purchase cost only, and the holdings match it. Their market values were checked against the report’s section totals and DSE closing prices.",
+    "unread": "The grand total in this report could not be read, so the holdings were checked against its section totals only.",
+}
 PATIENCE = 75              # ...or this many days after the quarter ended
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -144,8 +148,9 @@ def corrected(saved, today):
     entries = [e for q in sorted(saved)[-2:] for e in saved[q].values() if e["ok"]]
     marks = cache.replaced({e["url"]: e.get("mark") for e in entries})
     changed = {e["url"] for e in entries if e.get("mark") and marks.get(e["url"], e["mark"]) != e["mark"]}
-    for e in entries:
-        e["mark"] = marks.get(e["url"], e.get("mark"))
+    for e in entries:  # a changed file keeps its old mark until it is accepted, so it is tried again every day until then
+        if e["url"] not in changed:
+            e["mark"] = marks.get(e["url"], e.get("mark"))
     return changed
 
 
@@ -292,8 +297,7 @@ def write_site(saved, days, today):
             good = entry and entry["ok"]
             status.append("read" if good else "check" if entry else "missing")
             source.append(entry["url"] if entry else None)
-            unread = "The grand total in this report could not be read, so it was checked against its section totals only." if good and entry.get("total") == "unread" else None
-            remarks.append(" ".join(filter(None, (entry.get("note"), unread))) or None if entry else None)
+            remarks.append(" ".join(filter(None, (entry.get("note"), TOTAL_NOTE.get(entry.get("total")) if good else None))) or None if entry else None)
             if not good:  # carry the last good holdings forward (or the next ones back) instead of showing a false sale
                 near = [q for q in sorted(saved) if saved[q].get(name, {}).get("ok")]
                 before, after = [q for q in near if q < quarter], [q for q in near if q > quarter]
@@ -343,7 +347,8 @@ def main():
         except Exception as exc:
             log.append(f"live prices: {exc}")
     shown = [q["key"] for q in data["quarters"]]
-    summary = {"date": today.isoformat(), "quarters": shown, "read": {q: sum(1 for f in NAMES if saved[q].get(f, {}).get("ok")) for q in sorted(saved)}, "compared": today.isoformat(), "notes": log}
+    summary = {"date": today.isoformat(), "quarters": shown, "read": {q: sum(1 for f in NAMES if saved[q].get(f, {}).get("ok")) for q in sorted(saved)}, "compared": today.isoformat(),
+               "checked": (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=6)).isoformat(timespec="minutes"), "notes": log}
     if not offline:
         LOG.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))

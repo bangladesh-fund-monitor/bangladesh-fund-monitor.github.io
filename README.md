@@ -13,7 +13,7 @@ A new quarter appears once 27 of the 30 funds have reported, or 75 days after th
 
 **Share prices**
 
-On 29 December 2026 the exchange's older site (old.dsebd.org), which prices are read from, began serving an expired security certificate, so prices are missing until that is repaired. The certificate check must stay on. The newer site (www.dse.com.bd) turns automated readers away, and its terms require written permission, so it is not used.
+On 29 December 2026 the exchange's older site (old.dsebd.org), which prices are read from, began serving an expired security certificate, so prices are missing until that is repaired. The certificate check must stay on. The newer site (www.dse.com.bd) carries the same figures, but it answers some automated readers with "automated access to this site is not permitted" and its terms ask for written permission, so it is not used unless the exchange agrees.
 
 The site shows share prices and the DSEX from the Dhaka Stock Exchange, for non-commercial use. DSE's copyright page asks for its written permission before its content is shown on another website. If it ever objects, one setting removes the prices: in Settings → Secrets and variables → Actions → Variables, add `DSE_DATA` with the value `limited`. The site then shows fund data and month-end index values only.
 

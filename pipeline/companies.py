@@ -7,20 +7,20 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 
+from . import live
 from .cache import ROOT
-from .http import fetch_text
+from .http import fetch_exchange
 
 FILE = ROOT / "data" / "companies.json"
-BASE = "https://old.dsebd.org/"
 
 
 def refresh():
-    index = fetch_text(BASE + "by_industrylisting.php")
+    index = fetch_exchange("by_industrylisting.php")
     sectors = dict(re.findall(r"companylistbyindustry\.php\?industryno=(\d+)'[^>]*>([^<]+)</a>", index))
 
     def one(item):
         number, sector = item
-        page = fetch_text(f"{BASE}companylistbyindustry.php?industryno={number}")
+        page = fetch_exchange(f"companylistbyindustry.php?industryno={number}")
         rows = re.findall(r"displayCompany\.php\?name=([^\"']+)[\"'][^>]*>\s*([^<]*?)\s*</a>\s*(?:<span>)?\s*\(?([^<()]*)", page)
         return sector.strip(), rows, page
 
@@ -31,6 +31,12 @@ def refresh():
                 name = unescape(name).replace("\xa0", " ").strip(" )\r\n\t")
                 if len(name) > 3 and not re.match(r"^[\d.,\s\-]+$", name):
                     out[unescape(code).strip()] = {"name": name, "sector": unescape(sector)}
+    # One of the exchange's servers sends an old list. So known shares keep their saved entry, and a new one must be trading now.
+    saved = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
+    if saved and set(out) - set(saved):
+        trading = live.read_prices(live.read_both()[1], True)
+        out = {code: entry for code, entry in out.items() if code in trading}
+    out = {**out, **saved}
     if len(out) > 200:
         FILE.write_text(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return out

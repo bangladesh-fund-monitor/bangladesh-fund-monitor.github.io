@@ -10,9 +10,5 @@
   "2026-06-30": 30,
   "2026-09-30": 30
  },
- "notes": [
-  "pipeline.companies: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-  "pipeline.market: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>",
-  "live prices: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1035)>"
- ]
+ "notes": []
 }

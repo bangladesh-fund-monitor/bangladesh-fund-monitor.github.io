@@ -1,13 +1,15 @@
 """Checks on the parts that must never go wrong. Run: python -m unittest discover -s tests"""
 import datetime as dt
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from pipeline import market
 from pipeline.build import dsex_block, problems_in, reorder, sister, unpriced, wrong_prices
-from pipeline.live import read_home, read_prices
+from pipeline import live
+from pipeline.live import read_home, read_prices, trading
 from pipeline.names import govt_name, match
 from pipeline.parse import number, parse
 from pipeline.sources import period_of
@@ -57,13 +59,59 @@ class Periods(unittest.TestCase):
 
 class ExchangeDown(unittest.TestCase):
     def test_no_closing_prices_means_wait_not_pass(self):
-        with mock.patch.object(market, "fetch_text", side_effect=OSError("certificate has expired")) as asked, mock.patch.dict(market.missed, clear=True):
+        with mock.patch.object(market, "last_session", return_value="2099-12-30"), mock.patch.object(market, "fetch_exchange", side_effect=OSError("certificate has expired")) as asked, mock.patch.dict(market.missed, clear=True):
             self.assertEqual([market.closes_on("2099-12-31") for _ in range(30)], [{}] * 30)
             self.assertEqual(asked.call_count, 1)  # tried once, not once per report
         shares, bonds = {"BRAC Bank": ["Equity", "Bank", 100, 1, 1]}, {"5Y Bond": ["Govt Securities", "", 100, 1, 1]}
         self.assertTrue(unpriced("a fund", shares, {}))
         self.assertFalse(unpriced("a fund", shares, {"BRACBANK": 68.3}))
         self.assertFalse(unpriced("a fund", bonds, {}))
+
+    def test_an_empty_answer_is_asked_again(self):
+        full = "<b>Market Summary of Dec 29, 2026</b> <td>DSEX Index</td> <td>5687.71626</td>"
+        with mock.patch.object(market, "fetch_exchange", side_effect=["<html></html>", full]), mock.patch.object(market.time, "sleep"):
+            self.assertEqual(market.fetch_days("2026-12-22", "2026-12-29"), {"2026-12-29": 5687.72})
+        with mock.patch.object(market, "fetch_exchange", return_value="<html></html>"), mock.patch.object(market.time, "sleep"):
+            self.assertRaises(ValueError, market.fetch_days, "2026-12-22", "2026-12-29")
+
+    def test_closing_prices_saved_near_a_quarter_end_are_used(self):
+        prices = {f"SHARE{n}": 10.0 + n for n in range(300)}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(market, "CLOSES", Path(folder) / "c.json"), mock.patch.object(market, "FILE", Path(folder) / "d.json"), \
+                mock.patch.object(market, "fetch_exchange", side_effect=OSError("down")), mock.patch.dict(market.missed, clear=True):
+            self.assertFalse(market.keep_closes("2026-11-10", prices))  # nowhere near a quarter end
+            self.assertTrue(market.keep_closes("2026-12-29", {**prices, "SHARE0": 1.0}))
+            self.assertTrue(market.keep_closes("2026-12-30", prices))
+            market.FILE.write_text(json.dumps({"2026-12-29": 1, "2026-12-30": 2}))
+            self.assertEqual(market.closes_on("2026-12-31"), {})
+            market.missed.clear()  # a later run. 31 December might still turn out to be a trading day
+            market.FILE.write_text(json.dumps({"2026-12-29": 1, "2026-12-30": 2, "2027-01-03": 3}))
+            self.assertEqual(market.closes_on("2026-12-31"), prices)
+
+    def test_old_figures_are_refused(self):
+        home = lambda d: {"moment": dt.datetime(*d, 15, 10)}
+        old, new = (2025, 11, 10), (2026, 12, 29)
+        page = {old: "Latest Share Price On Nov 10, 2025 at 3:10 PM", new: "Latest Share Price On Dec 29, 2026 at 3:10 PM"}
+
+        def run(*answers):  # each answer: (day on the home page, day on the price page)
+            with mock.patch.object(live, "newest_known", return_value=dt.datetime(2026, 12, 29)), mock.patch.object(live.time, "sleep"), \
+                    mock.patch.object(live, "read_home", side_effect=lambda got: home(got[1][0])), mock.patch.object(live, "ThreadPoolExecutor") as pool:
+                def pair(_fetch, _paths):
+                    a = answers[min(run.n, len(answers) - 1)]
+                    run.n += 1
+                    return page[a[1]], (None, a)
+                pool.return_value.__enter__.return_value.map.side_effect = pair
+                run.n = 0
+                return live.read_both()
+
+        self.assertEqual(run((old, old), (new, old), (old, new), (new, new))[0]["moment"].date(), dt.date(2026, 12, 29))
+        self.assertEqual(run.n, 4)
+        self.assertRaises(ValueError, run, (old, old))
+        self.assertRaises(ValueError, run, (new, old))
+
+    def test_open_or_closed_goes_by_dhaka_time(self):
+        last = dt.datetime(2026, 12, 30, 11, 5)
+        for now, want in (((30, 9, 59), False), ((30, 11, 6), True), ((30, 14, 29), True), ((30, 14, 30), False), ((30, 20, 9), False), ((31, 11, 0), False)):
+            self.assertEqual(trading(last, dt.datetime(2026, 12, *now)), want, now)
 
     def test_a_stalled_index_is_not_a_quarter_end(self):
         days, quarters = {"2026-09-30": 5000.0, "2026-12-29": 5687.72}, ["2026-09-30", "2026-12-31"]

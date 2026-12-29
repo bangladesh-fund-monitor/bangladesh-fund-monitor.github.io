@@ -6,14 +6,20 @@ A website that shows what 30 Bangladeshi mutual funds hold, buy and sell. It upd
 
 1. Every 3 hours, a job looks at each fund manager's website for new quarterly portfolio statements.
 2. It reads them, including scanned ones, then checks each one twice: the rows must add up to the totals printed in the report, and every share must agree with the official DSE closing price that day. A report that fails, or cannot be checked because the closing prices are missing, is held back, and the site says so.
-3. When the exchange's price pages can be read, it refreshes share prices and the DSEX every 5 minutes while the exchange is open. The optional relay in `relay/` brings this under a minute.
+3. When the exchange's price pages can be read, it refreshes share prices and the DSEX every 5 minutes while the exchange is open.
 4. The pages are rebuilt and published.
 
 A new quarter appears once 27 of the 30 funds have reported, or 75 days after the quarter ends.
 
 **Share prices**
 
-On 29 December 2026 the exchange's older site (old.dsebd.org), which prices are read from, began serving an expired security certificate, so prices are missing until that is repaired. The certificate check must stay on. The newer site (www.dse.com.bd) carries the same figures, but it answers some automated readers with "automated access to this site is not permitted" and its terms ask for written permission, so it is not used unless the exchange agrees.
+Prices are read from the exchange's older site, which moved to old.dse.com.bd on 29 December 2026. The reader names itself as a program and does not pretend to be a browser. Since the move the site has had some faults, and the reader allows for them:
+
+- One of its servers is stuck on 10 November 2025. Figures are used only when both price pages carry the same date and that date is not older than what is already known. Otherwise the last good prices stay, with their date and time.
+- Its open/closed label runs 6 hours late, so that is worked out from Dhaka time.
+- Its closing price archive is slow, so closing prices are saved each evening in the last days of a quarter.
+
+The newer site (www.dse.com.bd) answers some automated readers with "automated access to this site is not permitted", so it is not used.
 
 The site shows share prices and the DSEX from the Dhaka Stock Exchange, for non-commercial use. DSE's copyright page asks for its written permission before its content is shown on another website. If it ever objects, one setting removes the prices: in Settings → Secrets and variables → Actions → Variables, add `DSE_DATA` with the value `limited`. The site then shows fund data and month-end index values only.
 
@@ -24,7 +30,6 @@ The site shows share prices and the DSEX from the Dhaka Stock Exchange, for non-
 | `site/` | The website (`index.html`, `style.css`, `app.js`) |
 | `pipeline/` | Finding, reading and checking the reports |
 | `data/` | Everything read so far |
-| `relay/` | Optional: brings price delay under a minute |
 | `tests/` | Checks that run before each report check |
 | `.github/workflows/` | The schedule |
 

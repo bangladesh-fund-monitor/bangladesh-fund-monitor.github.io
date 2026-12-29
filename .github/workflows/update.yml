@@ -41,6 +41,11 @@ jobs:
         with:
           python-version: "3.13"
 
+      # If the exchange cannot be read this time, the site keeps showing the last prices, with their date and time.
+      - name: Keep the last published prices
+        if: env.DSE_DATA == 'full'
+        run: curl -sf --max-time 20 "https://${{ github.event.repository.name }}/live.json" -o site/live.json || rm -f site/live.json
+
       - name: Refresh prices
         id: prices
         if: env.PRICES_ONLY == 'true'

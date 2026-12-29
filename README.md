@@ -6,8 +6,10 @@ A website that shows what 30 Bangladeshi mutual funds hold, buy and sell. It upd
 
 1. Every 3 hours, a job looks at each fund manager's website for new quarterly portfolio statements.
 2. It reads them, including scanned ones, then checks each one: the rows must add up to the totals printed in the report, the whole fund must come to the report's own grand total, and every share must agree with the official DSE closing price that day. A report that fails, or cannot be checked because the closing prices are missing, is held back, and the site says so. Once a day it also looks for reports a manager has corrected or replaced.
-3. When the exchange's price pages can be read, it refreshes share prices and the DSEX every 5 minutes while the exchange is open.
+3. When the exchange's price pages can be read, it refreshes share prices and the DSEX about every 5 minutes while the exchange is open.
 4. The pages are rebuilt and published.
+
+GitHub starts timed jobs late, or skips some, when it is busy. So each run works out what is due (`pipeline/clock.py`), and while the exchange is open each run starts the next one. The timers in `update.yml` only start the day, and take over if that chain is broken. To start an update by hand, open the Actions tab, choose "Update the site" and press "Run workflow".
 
 A new quarter appears once 27 of the 30 funds have reported, or 75 days after the quarter ends.
 
@@ -37,7 +39,7 @@ The site shows share prices and the DSEX from the Dhaka Stock Exchange, for non-
 
 Double-click `Start Bangladesh Fund Monitor.bat` (needs Python 3.13). It opens the site and keeps it current: prices every 30 seconds while the market is open, new reports every 3 hours.
 
-**If something stops updating:** open the Actions tab on GitHub and read the latest "Update the site" run. `data/last_run.json` lists any report that was held and why. When a manager redesigns their website, the fix is usually in `pipeline/funds.py` (the page address) or `pipeline/sources.py` (how links are found).
+**If something stops updating:** open the Actions tab on GitHub and read the latest "Update the site" run. If there are none from today, press "Run workflow" there. `data/last_run.json` lists any report that was held and why. When a manager redesigns their website, the fix is usually in `pipeline/funds.py` (the page address) or `pipeline/sources.py` (how links are found).
 
 **To add a fund:** add one line to `pipeline/funds.py`.
 

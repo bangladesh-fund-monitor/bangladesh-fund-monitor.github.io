@@ -5,7 +5,7 @@ A website that shows what 30 Bangladeshi mutual funds hold, buy and sell. It upd
 **How it works**
 
 1. Every 3 hours, a job looks at each fund manager's website for new quarterly portfolio statements.
-2. It reads them, including scanned ones, then checks each one twice: the rows must add up to the totals printed in the report, and every share must agree with the official DSE closing price that day. A report that fails, or cannot be checked because the closing prices are missing, is held back, and the site says so.
+2. It reads them, including scanned ones, then checks each one: the rows must add up to the totals printed in the report, the whole fund must come to the report's own grand total, and every share must agree with the official DSE closing price that day. A report that fails, or cannot be checked because the closing prices are missing, is held back, and the site says so. Once a day it also looks for reports a manager has corrected or replaced.
 3. When the exchange's price pages can be read, it refreshes share prices and the DSEX every 5 minutes while the exchange is open.
 4. The pages are rebuilt and published.
 

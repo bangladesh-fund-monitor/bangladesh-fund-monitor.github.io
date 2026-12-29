@@ -60,6 +60,8 @@ def problems_in(parsed, before=None):
         why.append(f"total cost of {cost:,.1f} mn is not believable")
     if parsed["unproven"] > 0.03 * cost:
         why.append(f"{parsed['unproven']:,.1f} mn of {cost:,.0f} mn does not match the totals printed in the report")
+    if parsed["total"] == "differs":
+        why.append("the whole fund does not come to the grand total printed in the report")
     vague = [r for r in listed if r["sure_name"] < 0.6 and r["cost"] > 0.03 * cost]
     if vague:
         why.append("unknown names: " + ", ".join(r["name"][:40] for r in vague[:4]))
@@ -132,17 +134,36 @@ def quarter_ends(today):
     return out
 
 
+def corrected(saved, today):
+    """Once a day, look for reports of the last two quarters that a manager has replaced at the same address. Returns their addresses."""
+    try:
+        if json.loads(LOG.read_text(encoding="utf-8")).get("compared") == today.isoformat():
+            return set()
+    except (OSError, ValueError):
+        pass
+    entries = [e for q in sorted(saved)[-2:] for e in saved[q].values() if e["ok"]]
+    marks = cache.replaced({e["url"]: e.get("mark") for e in entries})
+    changed = {e["url"] for e in entries if e.get("mark") and marks.get(e["url"], e["mark"]) != e["mark"]}
+    for e in entries:
+        e["mark"] = marks.get(e["url"], e.get("mark"))
+    return changed
+
+
 def collect(today):
     """Fetch and read whatever is new. Returns (holdings, log lines)."""
     saved = json.loads(HOLDINGS.read_text(encoding="utf-8")) if HOLDINGS.exists() else {}
     reports, log = find_reports()
-    wanted = []
+    changed, wanted = corrected(saved, today), []
     for quarter in quarter_ends(today):
         have = saved.setdefault(quarter, {})
         for fund in NAMES:
             urls = sorted(reports.get(fund, {}).get(quarter, []), key=lambda u: ".xls" not in u.lower())
             known = have.get(fund)
-            if known and known["ok"] and "--reread" not in sys.argv and (not urls or known["url"] in urls or known["url"] == urls[0]):
+            if known and known["ok"] and "--reread" not in sys.argv:
+                # only what is new since it was accepted: a corrected file, at the same address or beside the first one
+                fresh = [u for u in urls if u in changed or u not in known.get("seen", urls)]
+                known["seen"] = sorted({*known.get("seen", []), *urls})
+                wanted += [(quarter, fund, u) for u in fresh]
                 continue
             wanted += [(quarter, fund, u) for u in urls]
     errors = cache.warm([u for _, _, u in wanted])
@@ -177,8 +198,10 @@ def collect(today):
                 log.append(f"{fund} {quarter}: second reading failed: {exc}")
         why = why or unpriced(fund, combine(parsed), market.closes_on(quarter))
         if why and have.get(fund, {}).get("ok"):
+            log.append(f"{fund} {quarter}: a newer file did not pass the checks, so the accepted one stays - " + "; ".join(why))
             continue
-        have[fund] = {"ok": not why, "url": url, "kind": parsed["kind"], "cash": round(parsed["cash"], 4), "rows": combine(parsed)}
+        have[fund] = {"ok": not why, "url": url, "kind": parsed["kind"], "cash": round(parsed["cash"], 4), "owed": round(parsed["owed"], 4), "rows": combine(parsed),
+                      "total": parsed["total"], "mark": cache.mark(url), "seen": sorted(reports.get(fund, {}).get(quarter, []))}
         if why:
             have[fund]["why"] = why
             log.append(f"{fund} {quarter}: held for checking - " + "; ".join(why))
@@ -196,7 +219,7 @@ def collect(today):
             if fixed:
                 entry.update(rows=fixed[0], reordered=True)
                 entry["note"] = "The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price." + (
-                    f" It lists units of {fixed[1]} but no amount, and leaves it out of its own total, so it is shown here with units only." if fixed[1] else "")
+                    f" No amount printed in the report fits its units of {fixed[1]}, and the report’s own total leaves it out, so it is shown here with units only." if fixed[1] else "")
                 log.append(f"{fund} {quarter}: {entry['note']}")
             elif twin and twin not in entry["rows"]:
                 row = entry["rows"].pop(odd[0][0])
@@ -262,25 +285,27 @@ def write_site(saved, days, today):
     securities, index, rows, funds, code_of = [], {}, [], [], codes()
     closes = market.closes_on(quarters[-1])
     for n, name in enumerate(NAMES):
-        seen, cash, source, status, remarks = {}, [], [], [], []
+        seen, cash, owed, source, status, remarks = {}, [], [], [], [], []
         last = None
         for i, quarter in enumerate(quarters):
             entry = saved.get(quarter, {}).get(name)
             good = entry and entry["ok"]
             status.append("read" if good else "check" if entry else "missing")
             source.append(entry["url"] if entry else None)
-            remarks.append(entry.get("note") if entry else None)
+            unread = "The grand total in this report could not be read, so it was checked against its section totals only." if good and entry.get("total") == "unread" else None
+            remarks.append(" ".join(filter(None, (entry.get("note"), unread))) or None if entry else None)
             if not good:  # carry the last good holdings forward (or the next ones back) instead of showing a false sale
                 near = [q for q in sorted(saved) if saved[q].get(name, {}).get("ok")]
                 before, after = [q for q in near if q < quarter], [q for q in near if q > quarter]
                 entry = last or (saved[before[-1]][name] if before else saved[after[0]][name] if after else {"rows": {}, "cash": 0})
             last = entry
             cash.append(entry["cash"])
+            owed.append(entry.get("owed", 0))
             for sec, (cls, sector, units, cost, value) in entry["rows"].items():
                 k = seen.setdefault(sec, [cls, sector, [None] * len(quarters), [0] * len(quarters), [0] * len(quarters)])
                 k[2][i] = None if units is None else (int(units) if units == int(units) else units)
                 k[3][i], k[4][i] = cost, value
-        funds.append({"name": name, "manager": MANAGER[name], "logo": manager_logo(MANAGER[name]), "type": TYPE[name], "typeNote": TYPE_NOTE.get(name), "cash": cash, "source": source, "status": status, "notes": remarks})
+        funds.append({"name": name, "manager": MANAGER[name], "logo": manager_logo(MANAGER[name]), "type": TYPE[name], "typeNote": TYPE_NOTE.get(name), "cash": cash, "owed": owed, "source": source, "status": status, "notes": remarks})
         for sec, (cls, sector, units, cost, value) in seen.items():
             if sec not in index:
                 index[sec] = len(securities)
@@ -318,7 +343,7 @@ def main():
         except Exception as exc:
             log.append(f"live prices: {exc}")
     shown = [q["key"] for q in data["quarters"]]
-    summary = {"date": today.isoformat(), "quarters": shown, "read": {q: sum(1 for f in NAMES if saved[q].get(f, {}).get("ok")) for q in sorted(saved)}, "notes": log}
+    summary = {"date": today.isoformat(), "quarters": shown, "read": {q: sum(1 for f in NAMES if saved[q].get(f, {}).get("ok")) for q in sorted(saved)}, "compared": today.isoformat(), "notes": log}
     if not offline:
         LOG.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))

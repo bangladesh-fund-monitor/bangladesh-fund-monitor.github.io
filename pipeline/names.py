@@ -49,8 +49,8 @@ EXTRA = {  # things the exchange's sector pages do not list
     "X_SEMLLE": ("SEML Lecture Equity Management Fund", "Mutual Fund"),
     "X_VAMLGF": ("Vanguard AML Growth Fund", "Mutual Fund"),
     "X_CRAFT": ("Craftsman Footwear & Accessories", "Equity", "Tannery Industries"),
-    "X_WEB": ("Web Coats", "Equity"),
-    "X_LBSL": ("LankaBangla Securities", "Equity"),
+    "X_WEB": ("Web Coats", "Equity", "Paper & Printing"),
+    "X_LBSL": ("LankaBangla Securities", "Equity", "Miscellaneous"),
 }
 CLASS_OF = {"Mutual Funds": "Mutual Fund", "Corporate Bond": "Corporate Bond", "Debenture": "Corporate Bond"}
 STOP = r"\b(PLC|LTD|LIMITED|COMPANY|CO|THE|INC|LLC)\b"

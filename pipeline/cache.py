@@ -29,6 +29,36 @@ def _download(url):
         return f"download failed: {exc}"
 
 
+def mark(url):
+    """Fingerprint of the saved copy of a report, or None if it is not here."""
+    path = CACHE / (_key(url) + ".bin")
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:16] if path.exists() else None
+
+
+def replaced(marks):
+    """Fetch reports again to see whether a manager has put a corrected file at the same address.
+
+    `marks` is {url: fingerprint kept from last time, or None}. Returns {url: fingerprint} for every file that
+    could be fetched. A changed file takes the place of the saved copy, so it is read afresh.
+    """
+    CACHE.mkdir(exist_ok=True)
+
+    def look(url):
+        try:
+            data = fetch(url, timeout=40)
+        except Exception:
+            return url, None  # looked at again tomorrow
+        mark = hashlib.sha1(data).hexdigest()[:16]
+        if marks[url] and mark != marks[url]:
+            (CACHE / (_key(url) + ".bin")).write_bytes(data)
+            for ending in (".json", "-closer.json"):
+                (CACHE / (_key(url) + ending)).unlink(missing_ok=True)
+        return url, mark
+
+    with ThreadPoolExecutor(6) as pool:
+        return {url: mark for url, mark in pool.map(look, marks) if mark}
+
+
 def load(url, closer=False):
     """Return {"url", "kind", "pages"} for one report, reading it only the first time."""
     path = CACHE / (_key(url) + ("-closer" if closer else "") + ".json")

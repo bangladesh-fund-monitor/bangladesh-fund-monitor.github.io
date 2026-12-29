@@ -3,7 +3,7 @@
   color-scheme:light;
   --bg:#fff;--card:#fff;--raised:#f5f5f4;--ink:#121212;--soft:#595959;--grid:#e6e6e4;--axis:#b5b5b2;--line:#dcdcd9;
   --accent:#0b57b7;--wash:#eef4fb;--up:#006c10;--down:#c2282a;--in:#257de0;--out:#ec4647;
-  --equity:#257de0;--govt:#f47230;--corp:#00b894;--deposit:#f2a600;--fund:#ee7fac;--pref:#008a17;--cash:#b4b9c0;--index:#121212;
+  --equity:#257de0;--govt:#f47230;--corp:#00b894;--deposit:#f2a600;--fund:#ee7fac;--pref:#008a17;--cash:#b4b9c0;--owed:#7b5fc9;--index:#121212;
   --new-bg:#e0f2e4;--new:#0b5a1a;--inc-bg:#e4eefb;--inc:#174ea6;--dec-bg:#fcebdf;--dec:#8f3d0d;--exit-bg:#fbe4e4;--exit:#9c1c1e;
   --font:"Libre Franklin","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
@@ -11,7 +11,7 @@
   color-scheme:dark;
   --bg:#121212;--card:#121212;--raised:#1f1f1f;--ink:#f0f0ee;--soft:#a8a8a4;--grid:#2c2c2c;--axis:#575755;--line:#333332;
   --accent:#8ab8f8;--wash:#1b2430;--up:#53c556;--down:#f07374;--in:#338ced;--out:#eb6263;
-  --equity:#338ced;--govt:#e76624;--corp:#00a888;--deposit:#d28e05;--fund:#e24d8b;--pref:#0aac23;--cash:#6b6f76;--index:#f0f0ee;
+  --equity:#338ced;--govt:#e76624;--corp:#00a888;--deposit:#d28e05;--fund:#e24d8b;--pref:#0aac23;--cash:#6b6f76;--owed:#9b83e6;--index:#f0f0ee;
   --new-bg:#173a1e;--new:#8be093;--inc-bg:#1c3050;--inc:#aecdfb;--dec-bg:#402716;--dec:#f5b48b;--exit-bg:#45201f;--exit:#f5a9a9;
 }
 *{box-sizing:border-box}

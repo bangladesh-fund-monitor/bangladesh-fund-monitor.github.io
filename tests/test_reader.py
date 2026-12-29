@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pipeline import market
+from pipeline import build, cache, market
 from pipeline.build import dsex_block, problems_in, reorder, sister, unpriced, wrong_prices
 from pipeline import live
 from pipeline.live import read_home, read_prices, trading
@@ -138,6 +138,69 @@ class Safety(unittest.TestCase):
 
     def test_unreadable_report_is_held(self):
         self.assertTrue(problems_in(report(["1", "???", "x"])))
+
+
+def fund(deposits, total, *extra):
+    """A whole report: four shares worth 13.74 (cost 11.79), deposits, 5.00 of cash, then the grand total."""
+    return report(*GOOD, ["", "Sub-Total", "", "11.79", "13.74", "1.95"], ["Grand Total of Capital Market Securities (Listed)", "", "", "11.79", "13.74", "1.95"],
+                  ["B. Term Deposit/Investment:"], *deposits, ["C. Cash at Bank:"], ["1", "City Bank PLC", "", "5.00"], ["", "Sub-Total", "", "5.00"], *extra, total)
+
+
+class WholeFund(unittest.TestCase):
+    ONE = [["1", "NCC Bank PLC.", "9.50%", "20.00", "20.60"], ["", "Sub-Total", "", "20.00", "20.60"]]
+
+    def deposits(self, got):
+        return [round(r["mv"], 2) for r in got["rows"] if r["cls"] == "Term Deposit"], [round(r["cost"], 2) for r in got["rows"] if r["cls"] == "Term Deposit"]
+
+    def test_deposits_are_valued_as_the_report_totals_them(self):
+        with_interest = fund(self.ONE, ["Total Investment=(I+II+III)", "", "", "36.79", "39.34"])
+        self.assertEqual((self.deposits(with_interest), with_interest["total"]), (([20.60], [20.00]), "value"))
+        as_deposited = fund(self.ONE, ["Total Investment=(I+II+III)", "", "", "", "38.74"])
+        self.assertEqual((self.deposits(as_deposited), as_deposited["total"]), (([20.00], [20.00]), "value"))
+        cost_only = fund(self.ONE, ["Total Investment=(I+II+III)", "", "", "36.79"])
+        self.assertEqual((self.deposits(cost_only), cost_only["total"]), (([20.00], [20.00]), "cost"))
+
+    def test_a_gain_column_after_the_deposit_is_not_an_amount(self):
+        rows = [["1", "DBH Finance Limited", "75%", "20.00", "20.60", "0.60", "3.00%"], ["", "Sub-Total", "", "20.00", "20.60", "0.60"]]
+        self.assertEqual(self.deposits(fund(rows, ["Total Investment (1+2+3)", "", "", "36.79", "39.34"])), ([20.60], [20.00]))
+
+    def test_money_owed_to_the_fund_is_counted_apart_from_cash(self):
+        got = fund([], ["Total Asset = (I+II+III+IV)", "", "", "19.29", "21.24"], ["Account Receivable and Advance & Others", "", "", "2.50"])
+        self.assertEqual((got["cash"], got["owed"], got["total"]), (5.0, 2.5, "value"))
+
+    def test_a_fund_that_misses_its_grand_total_is_held(self):
+        self.assertEqual(problems_in(fund(self.ONE, ["Total Investment=(I+II+III)", "", "", "36.79", "39.34"])), [])
+        self.assertTrue(problems_in(fund(self.ONE, ["Total Investment=(I+II+III)", "", "", "46.79", "49.34"])))
+
+    def test_a_signature_beside_the_total_does_not_hide_it(self):
+        self.assertEqual(fund(self.ONE, ["Total Investment=(I+II+III)", "36.79", "39.34", "2.55", "SMubib"])["total"], "value")
+
+    def test_number_of_bonds_before_the_maturity_date(self):
+        got = report(*GOOD, ["", "Sub-Total", "", "11.79", "13.74", "1.95"], ["01", "BD0926021108-TB10Y0726 1 20-Jul-26", "14.90", "14.97", "0.07", "0.51%"])
+        self.assertEqual([r["units"] for r in got["rows"]][-1], 1)
+
+
+class Corrections(unittest.TestCase):
+    """A manager can put a corrected report at the same address, or add one beside the first."""
+
+    def collect(self, urls, files, old_mark):
+        entry = {"ok": True, "url": "a.pdf", "kind": "text", "cash": 1, "rows": {"X": ["Equity", None, 1, 1, 1]}, "mark": old_mark, "seen": ["a.pdf"]}
+        read = []
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(cache, "CACHE", Path(folder)), mock.patch.object(build, "HOLDINGS", Path(folder) / "h.json"), \
+                mock.patch.object(build, "LOG", Path(folder) / "l.json"), mock.patch.object(build, "find_reports", return_value=({"VIPB Growth Fund": {"2026-09-30": urls}}, [])), \
+                mock.patch.object(cache, "fetch", side_effect=lambda u, timeout=0: files[u]), mock.patch.object(cache, "warm", side_effect=lambda u: read.extend(u) or {x: "stop here" for x in u}), \
+                mock.patch.object(market, "closes_on", return_value={}):
+            build.HOLDINGS.write_text(json.dumps({"2026-09-30": {"VIPB Growth Fund": entry}}), encoding="utf-8")
+            saved, _log = build.collect(dt.date(2026, 11, 20))
+            return read, saved["2026-09-30"]["VIPB Growth Fund"]
+
+    def test_only_what_changed_is_read_again(self):
+        import hashlib
+        mark = hashlib.sha1(b"first").hexdigest()[:16]
+        self.assertEqual(self.collect(["a.pdf"], {"a.pdf": b"first"}, mark)[0], [])
+        read, entry = self.collect(["a.pdf"], {"a.pdf": b"corrected"}, mark)
+        self.assertEqual((read, entry["ok"]), (["a.pdf"], True))  # the accepted figures stay until the new file passes
+        self.assertEqual(self.collect(["a.pdf", "b.pdf"], {"a.pdf": b"first"}, mark)[0], ["b.pdf"])
 
 
 class Prices(unittest.TestCase):

@@ -226,7 +226,7 @@ def parse(item):
     if item["kind"] == "sheet":
         tol = 1.0
     section, holdings, notes, totals = None, [], [], []  # nothing counts until the first heading
-    cash_total, loose, singles, cash_ok = 0.0, [], [], None
+    cash_total, loose, singles, cash_ok, owed = 0.0, [], [], None, 0.0
 
     def is_heading(r):
         name, tail, _ = split_row(r, whole)
@@ -239,6 +239,9 @@ def parse(item):
         if re.search(r"(?i)\bas (at|on|of)\b.*20\d\d|^\W*(date|name of)\b|\bpage \d+ of", flat):
             continue
         values = [x for x in tail if x[0]]
+        if re.search(r"(?i)\baccounts? receivable", flat):
+            owed += max((x[0] for x in values if not x[1]), default=0.0)  # some managers count this in the fund's total
+            continue
         subtotal = re.search(r"(?i)\bsu[bh6].{0,2}\s*tota", flat)
         kind = next((k for k, pat in SECTIONS if re.search("(?i)" + pat, flat)), None)
         if kind and kind != "skip" and not subtotal and len(tail) >= 4 and money(tail, tol, scale):
@@ -302,8 +305,8 @@ def parse(item):
             amounts = [x[0] for x in tail if not x[1] and x[0] and 0.3 <= x[0] * scale < 5000]
             if amounts:
                 near = _neighbours(rows, n, is_heading)
-                cost = amounts[0] if len(amounts) == 1 else min(amounts[-2:]) if amounts[-1] and 0.7 < amounts[-2] / amounts[-1] < 1.4 else amounts[-1]
-                holdings.append(dict(raw=_deposit(name + " " + " ".join(near[0])), section=section, units=None, cost=cost * scale, mv=cost * scale, ok=True, sure=sure, name=None))
+                paid, due = _paid_and_due(amounts)
+                holdings.append(dict(raw=_deposit(name + " " + " ".join(near[0])), section=section, units=None, cost=paid * scale, mv=paid * scale, due=due * scale, ok=True, sure=sure, name=None))
             continue
         pair = money(tail, tol, scale)
         ok, options = bool(pair), []
@@ -325,6 +328,9 @@ def parse(item):
         units = before[0] if before else None
         if units and units != int(units) and units < 1000 and re.search(r"(?<![\d.,])%d\.\d{3}(?![\d.])" % int(units), row["text"]) and section != "Mutual Fund":
             units = round(units * 1000)  # a scan reading 32,327 as 32.327
+        counted = re.search(r"\s(\d{1,6})\s+\S{1,2}-[A-Z][a-z]{2}-\d\d\W*$", name)
+        if units is None and counted:
+            units = float(counted[1])  # the number of instruments, printed before the maturity date
         near = _neighbours(rows, n, is_heading)
         cost, value = tail[i][0], tail[j][0]
         if options:
@@ -355,9 +361,52 @@ def parse(item):
     for h in out:
         h["ok"] = h["ok"] or h.get("proven", False)
     unproven = sum(h["cost"] for h in out if not h.get("proven"))
+    total = _whole_fund(out, (cash_total + owed) * scale, _closing(rows, whole, scale))
     stated = re.search(r"(?i)\b(?:as at|as on|as of|at|on|ended)\b[^\n]{0,24}?(mar|jun|sep|dec)[a-z]*[\s,.\-]*(?:30|31)?(?:st|th)?[\s,.\-]*(20\d\d)", "\n".join(r["text"] for r in rows[:14]))
     stated = f"{stated[2]}-{({'mar': '03-31', 'jun': '06-30', 'sep': '09-30', 'dec': '12-31'})[stated[1].lower()]}" if stated else None
-    return {"stated": stated, "rows": out, "cash": cash_total * scale, "scale": scale, "totals": totals, "unproven": unproven, "cash_ok": cash_ok, "notes": notes, "kind": item["kind"]}
+    return {"stated": stated, "rows": out, "cash": cash_total * scale, "owed": owed * scale, "total": total, "scale": scale, "totals": totals, "unproven": unproven, "cash_ok": cash_ok, "notes": notes, "kind": item["kind"]}
+
+
+def _paid_and_due(amounts):
+    """(amount deposited, value with interest) of a deposit row; the same twice when only one is printed.
+
+    Some reports go on with a gain column, so the pair is found by its size: the two are never far apart.
+    """
+    for a, b in reversed(list(zip(amounts, amounts[1:]))):
+        if b and 0.7 < a / b < 1.4:
+            return min(a, b), max(a, b)
+    return amounts[-1], amounts[-1]
+
+
+def _closing(rows, whole, scale):
+    """The figures on the line that totals the whole fund: "Total Investment" or "Total Asset"."""
+    out = []
+    for r in rows:
+        if re.search(r"(?i)\btotal\s*(invest?m|assets?\b)", r["text"]) and not re.search(r"(?i)% of|net asset|related|capital market", r["text"]):
+            # word by word, because a signature beside the total can be read as text after the figures
+            found = [number(w, whole) for cell in r["w"] for w in cell["t"].split() if "%" not in w]
+            out += [abs(v) * scale for v in found if v]
+    return out
+
+
+def _whole_fund(rows, rest, printed):
+    """Compare everything read with the report's own total for the whole fund. Returns what agreed:
+
+    "value" (market value), "cost" (the report totals only cost), "differs", or "unread" when no such total could be read.
+
+    Managers count fixed deposits either at the amount deposited or with the interest earned. The report's own
+    total says which, and the deposits are valued the same way here. Without such a total they stay at the amount deposited.
+    """
+    slack = 0.02 + 0.003 * len(rows)
+    gap = lambda amount: min((abs(amount - p) for p in printed), default=math.inf)
+    deposits = [h for h in rows if h["section"] == "Term Deposit"]
+    value, cost = (sum(h[k] for h in rows) + rest for k in ("mv", "cost"))
+    interest = sum(h["due"] - h["cost"] for h in deposits)
+    if interest > 0.005 and gap(value + interest) <= slack and gap(value + interest) < gap(value):
+        for h in deposits:
+            h["mv"] = h["due"]
+        value += interest
+    return "value" if gap(value) <= slack else "cost" if gap(cost) <= slack else "differs" if printed else "unread"
 
 
 def _verify(holdings, printed, grand):
@@ -410,6 +459,8 @@ def _settle(holdings, printed, scale):
     if want is not None and len({h["raw"] for h in rows}) == 1:
         rows[-1]["cost"] += want - got
         rows[-1]["mv"] = rows[-1]["cost"]
+        got = sum(h["due"] for h in rows)
+        rows[-1]["due"] += next((v * scale - got for v in printed if abs(v * scale - got) <= 0.01 * len(rows) + 0.005), 0.0)
 
 
 def _deposit(text):

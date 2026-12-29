@@ -3,7 +3,9 @@
 "BCB ICL Growth Fund": {
 "cash": 4.88,
 "kind": "text",
+"mark": "25b8d16ca461821f",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond (06/2034)": [
 "Govt Securities",
@@ -209,12 +211,18 @@ null,
 1.25
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/BCB ICL Growth Fund - Quarterly Portfolio Statement for the quarter ended on March 31, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/BCB ICL Growth Fund - Quarterly Portfolio Statement for the quarter ended on March 31, 2026.pdf"
 },
 "CWT Community Bank Shariah Fund": {
 "cash": 6.46,
 "kind": "scan",
+"mark": "94cbb835361428c2",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Bangladesh Submarine Cables": [
 "Equity",
@@ -277,15 +285,21 @@ null,
 null,
 null,
 10.0,
-10.0
+10.23
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/05/MF4-Portfolio-Statements-as-of-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/05/MF4-Portfolio-Statements-as-of-March-31-2026.pdf"
 },
 "CWT Emerging Bangladesh First Growth Fund": {
 "cash": 5.44,
 "kind": "scan",
+"mark": "3514de5f3afe14e4",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond (11/2026)": [
 "Govt Securities",
@@ -372,12 +386,18 @@ null,
 2.6
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/05/MF1-Portfolio-Statements-as-of-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/05/MF1-Portfolio-Statements-as-of-March-31-2026.pdf"
 },
 "CWT Sadharan Bima Growth Fund": {
 "cash": 7.88,
 "kind": "scan",
+"mark": "111289c1b6257b7d",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond (11/2026)": [
 "Govt Securities",
@@ -471,12 +491,18 @@ null,
 0.45
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/05/MF2-Portfolio-Statements-as-of-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/05/MF2-Portfolio-Statements-as-of-March-31-2026.pdf"
 },
 "EDGE AMC Growth Fund": {
 "cash": 46.0026,
 "kind": "scan",
+"mark": "7cab5cc1c9334836",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -563,12 +589,18 @@ null,
 40.052
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_03_31.pdf"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_03_31.pdf"
 },
 "EDGE Al-Amin Shariah Consumer Fund": {
 "cash": 3.1606,
 "kind": "scan",
+"mark": "98b2f14254b1d4e2",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -645,15 +677,21 @@ null,
 null,
 null,
 19.2,
-19.2
+19.5988
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_03_31.pdf"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_03_31.pdf"
 },
 "EDGE Bangladesh Mutual Fund": {
 "cash": 5.1539,
 "kind": "scan",
+"mark": "f640dad03d60efbf",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -747,12 +785,18 @@ null,
 22.2605
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_03_31.pdf"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_03_31.pdf"
 },
 "EKUSH First Unit Fund": {
 "cash": 13.4822,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -881,12 +925,18 @@ null,
 0.3354
 ]
 },
+"seen": [
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1778160501825-EFUF_Portfolio_Statement__Mar_31__2026.pdf"
+],
+"total": "value",
 "url": "https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1778160501825-EFUF_Portfolio_Statement__Mar_31__2026.pdf"
 },
 "EKUSH Growth Fund": {
 "cash": 12.2946,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -1022,12 +1072,18 @@ null,
 0.39
 ]
 },
+"seen": [
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i5g700013sqb5y4mnvsl/PORTFOLIO_STATEMENT/1778163841263-EGF_Portfolio_Statement__Mar_2026.pdf"
+],
+"total": "value",
 "url": "https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i5g700013sqb5y4mnvsl/PORTFOLIO_STATEMENT/1778163841263-EGF_Portfolio_Statement__Mar_2026.pdf"
 },
 "Esquire ICL Apparel Fund": {
 "cash": 1.6,
 "kind": "text",
+"mark": "e82a3fc283a2786e",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 17/04/2034": [
 "Govt Securities",
@@ -1205,12 +1261,18 @@ null,
 5.8
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/Esquire ICL Apparel Fund - Quarterly Portfolio statement for the quarter ended on March 31, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/Esquire ICL Apparel Fund - Quarterly Portfolio statement for the quarter ended on March 31, 2026.pdf"
 },
 "ICL Balanced Fund": {
 "cash": 5.07,
 "kind": "text",
+"mark": "cc2017103c04a76f",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -1388,12 +1450,18 @@ null,
 15.6
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/ICL Balanced Fund - Quarterly Portfolio Statement for the quarter ended on March 31, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/ICL Balanced Fund - Quarterly Portfolio Statement for the quarter ended on March 31, 2026.pdf"
 },
 "ICL INCTL Shariah Fund": {
 "cash": 9.85,
 "kind": "text",
+"mark": "17d295d62349b12b",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -1456,15 +1524,21 @@ null,
 null,
 null,
 10.0,
-10.0
+11.08
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/ICL INCTL Shariah Fund - Quarterly Portfolio statement for the quarter ended on March 31, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/ICL INCTL Shariah Fund - Quarterly Portfolio statement for the quarter ended on March 31, 2026.pdf"
 },
 "IDLC Asset Management Shariah Fund": {
 "cash": 70.76,
 "kind": "scan",
+"mark": "77e701f948c86d05",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Beximco Pharmaceuticals": [
 "Equity",
@@ -1537,12 +1611,18 @@ null,
 2.16
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20ASSET%20MANAGEMENT%20SHARIAH%20FUND%20AS%20OF%20MARCH%2031%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20ASSET%20MANAGEMENT%20SHARIAH%20FUND%20AS%20OF%20MARCH%2031%2C%202026.pdf"
 },
 "IDLC Balanced Fund": {
 "cash": 28.2,
 "kind": "scan",
+"mark": "9b971ad89eade56f",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 25/01/2043": [
 "Govt Securities",
@@ -1615,12 +1695,18 @@ null,
 27.5
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Balanced%20Fund%20as%20of%20March%2031%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Balanced%20Fund%20as%20of%20March%2031%2C%202026.pdf"
 },
 "IDLC Growth Fund": {
 "cash": 95.2,
 "kind": "scan",
+"mark": "d3df0d70216682c5",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 27/08/2045": [
 "Govt Securities",
@@ -1700,12 +1786,18 @@ null,
 42.0
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20GROWTH%20FUND%20AS%20OF%20MARCH%2031%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20GROWTH%20FUND%20AS%20OF%20MARCH%2031%2C%202026.pdf"
 },
 "Investit Growth Fund": {
 "cash": 20.151,
 "kind": "scan",
+"mark": "cf98f337cab3c140",
 "ok": true,
+"owed": 1.056,
 "rows": {
 "10Y T-Bond 19/03/2035": [
 "Govt Securities",
@@ -1848,12 +1940,18 @@ null,
 3.625
 ]
 },
+"seen": [
+"https://www.investitaml.com/api/documents/7d2398f3-3a9e-423b-bd27-89fec43e5ba2/file"
+],
+"total": "value",
 "url": "https://www.investitaml.com/api/documents/7d2398f3-3a9e-423b-bd27-89fec43e5ba2/file"
 },
 "LB Gratuity Opportunities Fund": {
 "cash": 3.93,
 "kind": "scan",
+"mark": "e955c0ac9b8a4c74",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 28/12/2042": [
 "Govt Securities",
@@ -1976,7 +2074,7 @@ null,
 ],
 "LankaBangla Securities": [
 "Equity",
-null,
+"Miscellaneous",
 100000.0,
 1.92,
 1.07
@@ -2046,18 +2144,24 @@ null,
 ],
 "Web Coats": [
 "Equity",
-null,
+"Paper & Printing",
 3504.0,
 0.04,
 0.07
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/04/LBGOF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/04/LBGOF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
 },
 "LB Gratuity Wealth Builder Fund": {
 "cash": 9.89,
 "kind": "scan",
+"mark": "fcf61796b9479e69",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 22/02/2034": [
 "Govt Securities",
@@ -2214,13 +2318,19 @@ null,
 1.67
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/04/LBGWBF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/04/LBGWBF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
 },
 "LankaBangla 1st Balanced Unit Fund": {
 "cash": 9.68,
 "kind": "scan",
+"mark": "6172e4d184fee35b",
 "note": "The report names BSRM Steels, but the value per share is exactly the DSE closing price of Bangladesh Steel Re-Rolling Mills, so it is shown as Bangladesh Steel Re-Rolling Mills.",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 28/12/2042": [
 "Govt Securities",
@@ -2371,7 +2481,7 @@ null,
 ],
 "LankaBangla Securities": [
 "Equity",
-null,
+"Miscellaneous",
 805000.0,
 17.42,
 8.61
@@ -2433,12 +2543,18 @@ null,
 3.5
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/04/LB1stBUF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/04/LB1stBUF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
 },
 "LankaBangla Al-Arafah Shariah Unit Fund": {
 "cash": 13.78,
 "kind": "scan",
+"mark": "af7a9651c6c18615",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -2536,21 +2652,21 @@ null,
 null,
 null,
 20.0,
-20.0
+20.14
 ],
 "Term deposit - DBH Finance": [
 "Term Deposit",
 null,
 null,
 7.25,
-7.25
+7.88
 ],
 "Term deposit - Dhaka Bank": [
 "Term Deposit",
 null,
 null,
 20.0,
-20.0
+21.67
 ],
 "United Power Generation & Distribution": [
 "Equity",
@@ -2560,12 +2676,18 @@ null,
 6.29
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/04/LBASUF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/04/LBASUF-Quarterly-Portfolio-Statement-As-on-March-31-2026.pdf"
 },
 "SAML Income Unit Fund": {
 "cash": 64.6291,
 "kind": "scan",
+"mark": "1c8933e18cb9b239",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond 2026 (BD0926381023)": [
 "Govt Securities",
@@ -2716,18 +2838,24 @@ null,
 ],
 "Web Coats": [
 "Equity",
-null,
+"Paper & Printing",
 14504.0,
 0.3748,
 0.2741
 ]
 },
+"seen": [
+"https://shahjalalasset.com/storage/docoments/income_fund_portfolio_statement/19-05-2026-06-34-01-Portfolio Holding Report 31 March 2026 Q1.pdf"
+],
+"total": "cost",
 "url": "https://shahjalalasset.com/storage/docoments/income_fund_portfolio_statement/19-05-2026-06-34-01-Portfolio Holding Report 31 March 2026 Q1.pdf"
 },
 "Shanta Amanah Shariah Fund": {
 "cash": 107.94,
 "kind": "scan",
+"mark": "0d604ff26a66126e",
 "ok": true,
+"owed": 4.35,
 "rows": {
 "AIBL Mudaraba Perpetual Bond": [
 "Corporate Bond",
@@ -2814,12 +2942,18 @@ null,
 38.09
 ]
 },
+"seen": [
+"https://cms.shanta-aml.com/admin/uploads/documents/amanah-shariah/823GsY824Pfv1bF.pdf"
+],
+"total": "value",
 "url": "https://cms.shanta-aml.com/admin/uploads/documents/amanah-shariah/823GsY824Pfv1bF.pdf"
 },
 "Shanta First Income Unit Fund": {
 "cash": 109.51,
 "kind": "scan",
+"mark": "18b0f4a525cc5892",
 "ok": true,
+"owed": 6.36,
 "rows": {
 "20Y T-Bond 2045 (BD0945081208)": [
 "Govt Securities",
@@ -2920,12 +3054,18 @@ null,
 68.69
 ]
 },
+"seen": [
+"https://cms.shanta-aml.com/admin/uploads/documents/first-income/0wmA7GwmLmdoDY1.pdf"
+],
+"total": "value",
 "url": "https://cms.shanta-aml.com/admin/uploads/documents/first-income/0wmA7GwmLmdoDY1.pdf"
 },
 "UCB Taqwa Growth Fund": {
 "cash": 2.64,
 "kind": "text",
+"mark": "24524a94de89a16a",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -2984,12 +3124,18 @@ null,
 39.0
 ]
 },
+"seen": [
+"https://admin.ucbasset.com/uploads/UCBTGF_Quarterly_Portfolio_Statement_as_on_31_March_2026_47eac43071.pdf"
+],
+"total": "value",
 "url": "https://admin.ucbasset.com/uploads/UCBTGF_Quarterly_Portfolio_Statement_as_on_31_March_2026_47eac43071.pdf"
 },
 "VIPB Accelerated Income Unit Fund": {
 "cash": 2.44,
 "kind": "scan",
+"mark": "a06bc116818afec8",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 2037 (BD0937901157)": [
 "Govt Securities",
@@ -3104,12 +3250,18 @@ null,
 38.4
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/document/pdfs/vipb-accelerated-income-unit-fund-portfolio-statement-.pdf-1776227124613"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/document/pdfs/vipb-accelerated-income-unit-fund-portfolio-statement-.pdf-1776227124613"
 },
 "VIPB Balanced Fund": {
 "cash": 0.96,
 "kind": "scan",
+"mark": "e4aaf0f36c86757b",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -3217,12 +3369,18 @@ null,
 7.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/document/pdfs/bf_rotated.pdf-1776227289435"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/document/pdfs/bf_rotated.pdf-1776227289435"
 },
 "VIPB Fixed Income Fund": {
 "cash": 0.05,
 "kind": "scan",
+"mark": "897d7511d2c17b19",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -3316,12 +3474,18 @@ null,
 23.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/document/pdfs/vipb-fixed-income-fund.pdf-1778753228899"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/document/pdfs/vipb-fixed-income-fund.pdf-1778753228899"
 },
 "VIPB Growth Fund": {
 "cash": 2.69,
 "kind": "scan",
+"mark": "0496fca94e616275",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -3436,12 +3600,18 @@ null,
 3.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/document/pdfs/gf_rotated.pdf-1776227260290"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/document/pdfs/gf_rotated.pdf-1776227260290"
 },
 "VIPB NLI 1st Unit Fund": {
 "cash": 7.41,
 "kind": "scan",
+"mark": "d0f8d63077185d65",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -3556,12 +3726,18 @@ null,
 69.94
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/document/pdfs/nli_rotated.pdf-1776227159424"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/document/pdfs/nli_rotated.pdf-1776227159424"
 },
 "VIPB SEBL 1st Unit Fund": {
 "cash": 4.21,
 "kind": "scan",
+"mark": "81261b7f03ed40b7",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 2037 (BD0937901157)": [
 "Govt Securities",
@@ -3697,6 +3873,10 @@ null,
 109.43
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/document/pdfs/sebl_rotated.pdf-1776227213106"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/document/pdfs/sebl_rotated.pdf-1776227213106"
 }
 },
@@ -3704,7 +3884,9 @@ null,
 "BCB ICL Growth Fund": {
 "cash": 4.66,
 "kind": "text",
+"mark": "0bebfb13d8c0c4ca",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond (06/2034)": [
 "Govt Securities",
@@ -3917,13 +4099,19 @@ null,
 4.96
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/BCB ICL Growth Fund - Quarterly Portfolio Statement for the quarter ended on June 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/BCB ICL Growth Fund - Quarterly Portfolio Statement for the quarter ended on June 30, 2026.pdf"
 },
 "CWT Community Bank Shariah Fund": {
 "cash": 0.26,
 "kind": "scan",
+"mark": "324e0f87800a260e",
 "note": "The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price.",
 "ok": true,
+"owed": 0.0,
 "reordered": true,
 "rows": {
 "Bangladesh Steel Re-Rolling Mills": [
@@ -3987,23 +4175,29 @@ null,
 null,
 null,
 6.5,
-6.5
+6.63
 ],
 "Term deposit - Meghna Bank": [
 "Term Deposit",
 null,
 null,
 6.0,
-6.0
+6.16
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/08/organized_organized.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/08/organized_organized.pdf"
 },
 "CWT Emerging Bangladesh First Growth Fund": {
 "cash": 2.78,
 "kind": "scan",
+"mark": "f6ef2eeddebd24b4",
 "note": "The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price.",
 "ok": true,
+"owed": 0.0,
 "reordered": true,
 "rows": {
 "2Y T-Bond (11/2026)": [
@@ -4109,7 +4303,7 @@ null,
 null,
 null,
 6.5,
-6.5
+6.68
 ],
 "Vanguard AML Growth Fund": [
 "Mutual Fund",
@@ -4119,13 +4313,19 @@ null,
 2.47
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/08/organized-1.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/08/organized-1.pdf"
 },
 "CWT Sadharan Bima Growth Fund": {
 "cash": 14.11,
 "kind": "scan",
-"note": "The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price. It lists units of Square Pharmaceuticals but no amount, and leaves it out of its own total, so it is shown here with units only.",
+"mark": "98962cd28c3471f3",
+"note": "The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price. No amount printed in the report fits its units of Square Pharmaceuticals, and the report’s own total leaves it out, so it is shown here with units only.",
 "ok": true,
+"owed": 0.0,
 "reordered": true,
 "rows": {
 "2Y T-Bond (11/2026)": [
@@ -4227,17 +4427,23 @@ null,
 0.43
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/08/MF2-Portfolio-Statement-as-of-June-30-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/08/MF2-Portfolio-Statement-as-of-June-30-2026.pdf"
 },
 "EDGE AMC Growth Fund": {
 "cash": 44.2957,
 "kind": "scan",
+"mark": "e3b4d8775535aa6b",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond (07/2026)": [
 "Govt Securities",
 null,
-null,
+1.0,
 14.8987,
 14.9741
 ],
@@ -4312,12 +4518,18 @@ null,
 44.688
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_06_30.pdf"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_06_30.pdf"
 },
 "EDGE Al-Amin Shariah Consumer Fund": {
 "cash": 13.068,
 "kind": "scan",
+"mark": "cedf9fc59ae5b8e3",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Beximco Pharmaceuticals": [
 "Equity",
@@ -4380,20 +4592,26 @@ null,
 null,
 null,
 9.7,
-9.7
+9.9248
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_06_30.pdf"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_06_30.pdf"
 },
 "EDGE Bangladesh Mutual Fund": {
 "cash": 11.4643,
 "kind": "scan",
+"mark": "76590c92031aedbb",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond (07/2026)": [
 "Govt Securities",
 null,
-null,
+1.0,
 6.9527,
 6.9879
 ],
@@ -4468,12 +4686,18 @@ null,
 20.1152
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_06_30.pdf"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_06_30.pdf"
 },
 "EKUSH First Unit Fund": {
 "cash": 23.0498,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -4595,12 +4819,19 @@ null,
 8.9346
 ]
 },
+"seen": [
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1785839482944-EFUF_Portfolio_Statement__June_30__2026.pdf",
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1793072153788-EFUF_Portfolio_Statement__June_30__2026.pdf"
+],
+"total": "value",
 "url": "https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1793072153788-EFUF_Portfolio_Statement__June_30__2026.pdf"
 },
 "EKUSH Growth Fund": {
 "cash": 12.0429,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -4743,12 +4974,18 @@ null,
 9.8459
 ]
 },
+"seen": [
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i5g700013sqb5y4mnvsl/PORTFOLIO_STATEMENT/1785839632717-EGF_Portfolio_Statement__June_30__2026.pdf"
+],
+"total": "value",
 "url": "https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i5g700013sqb5y4mnvsl/PORTFOLIO_STATEMENT/1785839632717-EGF_Portfolio_Statement__June_30__2026.pdf"
 },
 "Esquire ICL Apparel Fund": {
 "cash": 4.28,
 "kind": "text",
+"mark": "fe9e2b415a59c9b6",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 17/04/2034": [
 "Govt Securities",
@@ -4933,12 +5170,18 @@ null,
 2.89
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/Esquire ICL Apparel Fund - Quarterly Portfolio statement for the quarter ended on June 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/Esquire ICL Apparel Fund - Quarterly Portfolio statement for the quarter ended on June 30, 2026.pdf"
 },
 "ICL Balanced Fund": {
 "cash": 5.02,
 "kind": "text",
+"mark": "2c9738b6b3e9f555",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -5123,12 +5366,18 @@ null,
 4.95
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/ICL Balanced Fund - Quarterly Portfolio Statement for the quarter ended on June 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/ICL Balanced Fund - Quarterly Portfolio Statement for the quarter ended on June 30, 2026.pdf"
 },
 "ICL INCTL Shariah Fund": {
 "cash": 9.68,
 "kind": "text",
+"mark": "2308e8e5f9d078f5",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -5198,15 +5447,21 @@ null,
 null,
 null,
 10.0,
-10.0
+11.08
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/ICL INCTL Shariah Fund - Quarterly Portfolio statement for the quarter ended on June 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/ICL INCTL Shariah Fund - Quarterly Portfolio statement for the quarter ended on June 30, 2026.pdf"
 },
 "IDLC Asset Management Shariah Fund": {
 "cash": 46.54,
 "kind": "scan",
+"mark": "c4d2df35d98c9399",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Beximco Pharmaceuticals": [
 "Equity",
@@ -5293,12 +5548,18 @@ null,
 35.5
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20ASSET%20MANAGEMENT%20SHARIAH%20FUND%20AS%20OF%20JUNE%2030%2C%202026"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20ASSET%20MANAGEMENT%20SHARIAH%20FUND%20AS%20OF%20JUNE%2030%2C%202026"
 },
 "IDLC Balanced Fund": {
 "cash": 31.9,
 "kind": "scan",
+"mark": "502c53cb11d88bb4",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 25/01/2043": [
 "Govt Securities",
@@ -5378,12 +5639,18 @@ null,
 32.65
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Balanced%20Fund%20as%20of%20June%2030%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Balanced%20Fund%20as%20of%20June%2030%2C%202026.pdf"
 },
 "IDLC Growth Fund": {
 "cash": 134.34,
 "kind": "scan",
+"mark": "68a11dbbfaba5a2e",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 27/08/2045": [
 "Govt Securities",
@@ -5477,12 +5744,18 @@ null,
 42.92
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20GROWTH%20FUND%20AS%20OF%20JUNE%2030%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/PORTFOLIO%20STATEMENT%20IDLC%20GROWTH%20FUND%20AS%20OF%20JUNE%2030%2C%202026.pdf"
 },
 "Investit Growth Fund": {
 "cash": 5.654,
 "kind": "scan",
+"mark": "a6544884f2ed2095",
 "ok": true,
+"owed": 2.932,
 "rows": {
 "10Y T-Bond 19/03/2035": [
 "Govt Securities",
@@ -5646,12 +5919,18 @@ null,
 4.867
 ]
 },
+"seen": [
+"https://www.investitaml.com/api/documents/20ba46fb-7cc1-438d-b8bd-28439bf950ce/file"
+],
+"total": "value",
 "url": "https://www.investitaml.com/api/documents/20ba46fb-7cc1-438d-b8bd-28439bf950ce/file"
 },
 "LB Gratuity Opportunities Fund": {
 "cash": 6.43,
 "kind": "scan",
+"mark": "59a54dc63ba1db37",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 28/12/2042": [
 "Govt Securities",
@@ -5760,7 +6039,7 @@ null,
 ],
 "LankaBangla Securities": [
 "Equity",
-null,
+"Miscellaneous",
 100000.0,
 1.92,
 1.14
@@ -5830,18 +6109,24 @@ null,
 ],
 "Web Coats": [
 "Equity",
-null,
+"Paper & Printing",
 3504.0,
 0.04,
 0.12
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/07/LBGOF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/07/LBGOF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
 },
 "LB Gratuity Wealth Builder Fund": {
 "cash": 2.12,
 "kind": "scan",
+"mark": "bd4571c71a188b31",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 22/02/2034": [
 "Govt Securities",
@@ -5991,13 +6276,19 @@ null,
 1.82
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/07/LBGWBF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/07/LBGWBF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
 },
 "LankaBangla 1st Balanced Unit Fund": {
 "cash": 20.07,
 "kind": "scan",
+"mark": "78b05df591604642",
 "note": "The report names BSRM Steels, but the value per share is exactly the DSE closing price of Bangladesh Steel Re-Rolling Mills, so it is shown as Bangladesh Steel Re-Rolling Mills.",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 28/12/2042": [
 "Govt Securities",
@@ -6141,7 +6432,7 @@ null,
 ],
 "LankaBangla Securities": [
 "Equity",
-null,
+"Miscellaneous",
 805000.0,
 17.42,
 9.18
@@ -6203,12 +6494,18 @@ null,
 3.72
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/07/LB1stBUF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/07/LB1stBUF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
 },
 "LankaBangla Al-Arafah Shariah Unit Fund": {
 "cash": 24.11,
 "kind": "scan",
+"mark": "d2cd44199f573750",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -6306,7 +6603,7 @@ null,
 null,
 null,
 20.0,
-20.0
+20.08
 ],
 "United Power Generation & Distribution": [
 "Equity",
@@ -6316,12 +6613,18 @@ null,
 6.69
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/07/LBASUF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/07/LBASUF-Quarterly-Portfolio-Statement-As-on-June-30-2026.pdf"
 },
 "SAML Income Unit Fund": {
 "cash": 88.5738,
 "kind": "scan",
+"mark": "0b08a3fd10a40a16",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Asiatic Laboratories": [
 "Equity",
@@ -6458,18 +6761,24 @@ null,
 ],
 "Web Coats": [
 "Equity",
-null,
+"Paper & Printing",
 14504.0,
 0.3748,
 0.4931
 ]
 },
+"seen": [
+"https://shahjalalasset.com/storage/docoments/income_fund_portfolio_statement/30-07-2026-09-14-46-Portfolio Holding Report 30 June 2026.pdf"
+],
+"total": "cost",
 "url": "https://shahjalalasset.com/storage/docoments/income_fund_portfolio_statement/30-07-2026-09-14-46-Portfolio Holding Report 30 June 2026.pdf"
 },
 "Shanta Amanah Shariah Fund": {
 "cash": 90.33,
 "kind": "scan",
+"mark": "a75107e8d51101f4",
 "ok": true,
+"owed": 11.09,
 "rows": {
 "AIBL Mudaraba Perpetual Bond": [
 "Corporate Bond",
@@ -6563,12 +6872,18 @@ null,
 41.04
 ]
 },
+"seen": [
+"https://cms.shanta-aml.com/admin/uploads/documents/amanah-shariah/qyReWGw3284XIij.pdf"
+],
+"total": "value",
 "url": "https://cms.shanta-aml.com/admin/uploads/documents/amanah-shariah/qyReWGw3284XIij.pdf"
 },
 "Shanta First Income Unit Fund": {
 "cash": 46.34,
 "kind": "scan",
+"mark": "486ecb0d995bd6d7",
 "ok": true,
+"owed": 40.57,
 "rows": {
 "20Y T-Bond 2045 (BD0945081208)": [
 "Govt Securities",
@@ -6655,12 +6970,18 @@ null,
 73.0
 ]
 },
+"seen": [
+"https://cms.shanta-aml.com/admin/uploads/documents/first-income/Vm51fQfQrJaJS7w.pdf"
+],
+"total": "value",
 "url": "https://cms.shanta-aml.com/admin/uploads/documents/first-income/Vm51fQfQrJaJS7w.pdf"
 },
 "UCB Taqwa Growth Fund": {
 "cash": 29.44,
 "kind": "text",
+"mark": "ec8dd0fa82dd80f9",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "CIBRR-1 Socio-Economic Sukuk": [
 "Govt Securities",
@@ -6719,12 +7040,18 @@ null,
 9.7
 ]
 },
+"seen": [
+"https://admin.ucbasset.com/uploads/UCBTGF_Monthly_Portfolio_Statement_30_June_2026_296f8ba544.pdf"
+],
+"total": "value",
 "url": "https://admin.ucbasset.com/uploads/UCBTGF_Monthly_Portfolio_Statement_30_June_2026_296f8ba544.pdf"
 },
 "VIPB Accelerated Income Unit Fund": {
 "cash": 4.37,
 "kind": "scan",
+"mark": "7db870ad939da71b",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 2037 (BD0937901157)": [
 "Govt Securities",
@@ -6853,12 +7180,18 @@ null,
 6.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/1dbfbdac-d0a8-4d90-9065-a06a302f353b.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/1dbfbdac-d0a8-4d90-9065-a06a302f353b.pdf"
 },
 "VIPB Balanced Fund": {
 "cash": 2.6,
 "kind": "scan",
+"mark": "d2d3955f48fe8218",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -6980,12 +7313,18 @@ null,
 11.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/a98ee3f6-4d81-4f55-9f53-86209f83dadd.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/a98ee3f6-4d81-4f55-9f53-86209f83dadd.pdf"
 },
 "VIPB Fixed Income Fund": {
 "cash": 8.4,
 "kind": "scan",
+"mark": "2dc7f76f7d3413df",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -7079,12 +7418,18 @@ null,
 26.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/4a890849-9a80-402e-80b3-4699ff12ee1a.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/4a890849-9a80-402e-80b3-4699ff12ee1a.pdf"
 },
 "VIPB Growth Fund": {
 "cash": 3.12,
 "kind": "scan",
+"mark": "032b6cae98d17159",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -7213,12 +7558,18 @@ null,
 9.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/780eb406-84bb-4219-9ea2-03bc87341443.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/780eb406-84bb-4219-9ea2-03bc87341443.pdf"
 },
 "VIPB NLI 1st Unit Fund": {
 "cash": 25.2,
 "kind": "scan",
+"mark": "8035675f4cd9cb34",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 27/03/2039": [
 "Govt Securities",
@@ -7375,12 +7726,18 @@ null,
 11.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/9eb8a6d6-640e-469a-bb33-96e97dd8bbeb.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/9eb8a6d6-640e-469a-bb33-96e97dd8bbeb.pdf"
 },
 "VIPB SEBL 1st Unit Fund": {
 "cash": 20.63,
 "kind": "scan",
+"mark": "5073441851d94d36",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "15Y T-Bond 2037 (BD0937901157)": [
 "Govt Securities",
@@ -7551,6 +7908,10 @@ null,
 16.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/e11bdb3a-7af1-4da3-b926-dd56e8f937d7.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/e11bdb3a-7af1-4da3-b926-dd56e8f937d7.pdf"
 }
 },
@@ -7558,7 +7919,9 @@ null,
 "BCB ICL Growth Fund": {
 "cash": 47.35,
 "kind": "text",
+"mark": "7dd5a7ada006574e",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -7694,12 +8057,18 @@ null,
 4.81
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/BCB ICL Growth Fund - Quarterly Portfolio Statement for the quarter ended on September 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/BCB ICL Growth Fund - Quarterly Portfolio Statement for the quarter ended on September 30, 2026.pdf"
 },
 "CWT Community Bank Shariah Fund": {
 "cash": 5.29,
 "kind": "scan",
+"mark": "cb2de8b7d57b6ac1",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Bangladesh Steel Re-Rolling Mills": [
 "Equity",
@@ -7765,12 +8134,18 @@ null,
 5.23
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/11/MF4-Portfolio-Statement-as-of-Sept-30-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/11/MF4-Portfolio-Statement-as-of-Sept-30-2026.pdf"
 },
 "CWT Emerging Bangladesh First Growth Fund": {
 "cash": 6.74,
 "kind": "scan",
+"mark": "3ec43bf6509b3089",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond (11/2026)": [
 "Govt Securities",
@@ -7871,12 +8246,18 @@ null,
 2.16
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/11/MF1-Portfolio-Statement-as-of-Sept-30-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/11/MF1-Portfolio-Statement-as-of-Sept-30-2026.pdf"
 },
 "CWT Sadharan Bima Growth Fund": {
 "cash": 1.96,
 "kind": "scan",
+"mark": "642efcee9562f1df",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond (11/2026)": [
 "Govt Securities",
@@ -7970,17 +8351,23 @@ null,
 5.33
 ]
 },
+"seen": [
+"https://www.cwtamc.com/wp-content/uploads/2026/11/MF2-Portfolio-Statement-as-of-Sept-30-2026.pdf"
+],
+"total": "value",
 "url": "https://www.cwtamc.com/wp-content/uploads/2026/11/MF2-Portfolio-Statement-as-of-Sept-30-2026.pdf"
 },
 "EDGE AMC Growth Fund": {
 "cash": 43.3449,
 "kind": "scan",
+"mark": "8e533e6c3d59fa93",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond 08/01/2027": [
 "Govt Securities",
 null,
-null,
+1.0,
 7.9718,
 7.9628
 ],
@@ -8055,12 +8442,19 @@ null,
 49.377
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_09_30.pdf",
+"https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_09_30.xlsx"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEAMCGF/Portfolio_Statement_2026_09_30.pdf"
 },
 "EDGE Al-Amin Shariah Consumer Fund": {
 "cash": 6.5855,
 "kind": "scan",
+"mark": "98b371187b618c66",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -8119,17 +8513,24 @@ null,
 3.9899
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_09_30.pdf",
+"https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_09_30.xlsx"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEALAMIN/Portfolio_Statement_2026_09_30.pdf"
 },
 "EDGE Bangladesh Mutual Fund": {
 "cash": 39.0108,
 "kind": "scan",
+"mark": "c57bf39a383f6b9e",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond 08/01/2027": [
 "Govt Securities",
 null,
-null,
+1.0,
 3.5318,
 3.5278
 ],
@@ -8197,12 +8598,19 @@ null,
 22.0834
 ]
 },
+"seen": [
+"https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_09_30.pdf",
+"https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_09_30.xlsx"
+],
+"total": "value",
 "url": "https://www.edgeamc.com/pdfs/EDGEBDMF/Portfolio_Statement_2026_09_30.pdf"
 },
 "EKUSH First Unit Fund": {
 "cash": 40.1412,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -8331,12 +8739,18 @@ null,
 0.056
 ]
 },
+"seen": [
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1793072231014-EFUF_Portfolio_Statement__September_30__2026.pdf"
+],
+"total": "value",
 "url": "https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i4wx00003sqbrkuj8ybl/PORTFOLIO_STATEMENT/1793072231014-EFUF_Portfolio_Statement__September_30__2026.pdf"
 },
 "EKUSH Growth Fund": {
 "cash": 8.6704,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -8479,12 +8893,18 @@ null,
 0.4098
 ]
 },
+"seen": [
+"https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i5g700013sqb5y4mnvsl/PORTFOLIO_STATEMENT/1793072381296-EGF_Portfolio_Statement__Sep_30__2026.pdf"
+],
+"total": "value",
 "url": "https://sqgxqzzkggzcqhtaoham.supabase.co/storage/v1/object/public/cms-media/fund-reports/cmnd1i5g700013sqb5y4mnvsl/PORTFOLIO_STATEMENT/1793072381296-EGF_Portfolio_Statement__Sep_30__2026.pdf"
 },
 "Esquire ICL Apparel Fund": {
 "cash": 12.61,
 "kind": "text",
+"mark": "6aa07934f291aa8c",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -8606,12 +9026,18 @@ null,
 2.02
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/Esquire ICL Apparel Fund - Quarterly Portfolio statement for the quarter ended on September 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/Esquire ICL Apparel Fund - Quarterly Portfolio statement for the quarter ended on September 30, 2026.pdf"
 },
 "ICL Balanced Fund": {
 "cash": 30.95,
 "kind": "text",
+"mark": "63fcc33ff3f50581",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "BRAC Bank": [
 "Equity",
@@ -8747,12 +9173,18 @@ null,
 4.63
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/ICL Balanced Fund - Quarterly Portfolio Statement for the quarter ended on September 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/ICL Balanced Fund - Quarterly Portfolio Statement for the quarter ended on September 30, 2026.pdf"
 },
 "ICL INCTL Shariah Fund": {
 "cash": 0.84,
 "kind": "text",
+"mark": "46663aa079b63eb8",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -8822,15 +9254,21 @@ null,
 null,
 null,
 10.0,
-10.0
+11.08
 ]
 },
+"seen": [
+"https://www.impresscapital.com/docs/ICL INCTL Shariah Fund - Quarterly Portfolio statement for the quarter ended on September 30, 2026.pdf"
+],
+"total": "value",
 "url": "https://www.impresscapital.com/docs/ICL INCTL Shariah Fund - Quarterly Portfolio statement for the quarter ended on September 30, 2026.pdf"
 },
 "IDLC Asset Management Shariah Fund": {
 "cash": 80.77,
 "kind": "text",
+"mark": "ef1f4f40090bad71",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Beximco Pharmaceuticals": [
 "Equity",
@@ -8910,12 +9348,18 @@ null,
 36.18
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Asset%20Management%20Shariah%20Fund%20as%20of%20September%2030%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Asset%20Management%20Shariah%20Fund%20as%20of%20September%2030%2C%202026.pdf"
 },
 "IDLC Balanced Fund": {
 "cash": 103.27,
 "kind": "text",
+"mark": "f806ee139ead98d4",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 25/01/2043": [
 "Govt Securities",
@@ -9009,12 +9453,18 @@ null,
 33.35
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Balanced%20Fund%20as%20of%20September%2030%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Balanced%20Fund%20as%20of%20September%2030%2C%202026.pdf"
 },
 "IDLC Growth Fund": {
 "cash": 58.06,
 "kind": "text",
+"mark": null,
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 20/06/2028": [
 "Govt Securities",
@@ -9136,12 +9586,18 @@ null,
 43.86
 ]
 },
+"seen": [
+"https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Growth%20Fund%20as%20of%20September%2030%2C%202026.pdf"
+],
+"total": "value",
 "url": "https://web.idlcamc.com/api/media/file/Portfolio%20Statement%20IDLC%20Growth%20Fund%20as%20of%20September%2030%2C%202026.pdf"
 },
 "Investit Growth Fund": {
 "cash": 9.464,
 "kind": "scan",
+"mark": "4da95ed3e9440617",
 "ok": true,
+"owed": 2.501,
 "rows": {
 "10Y T-Bond 19/03/2035": [
 "Govt Securities",
@@ -9361,12 +9817,18 @@ null,
 4.12
 ]
 },
+"seen": [
+"https://www.investitaml.com/api/documents/d3f5e78e-d0ef-4975-b50b-6e880e77d3fa/file"
+],
+"total": "value",
 "url": "https://www.investitaml.com/api/documents/d3f5e78e-d0ef-4975-b50b-6e880e77d3fa/file"
 },
 "LB Gratuity Opportunities Fund": {
 "cash": 17.12,
 "kind": "scan",
+"mark": "06e3e5097410d4bc",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 28/12/2042": [
 "Govt Securities",
@@ -9502,12 +9964,18 @@ null,
 1.14
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/10/LBGOF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/10/LBGOF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
 },
 "LB Gratuity Wealth Builder Fund": {
 "cash": 13.58,
 "kind": "scan",
+"mark": "7842749282a9fcba",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 22/02/2034": [
 "Govt Securities",
@@ -9622,13 +10090,19 @@ null,
 1.77
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/10/LBGWBF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/10/LBGWBF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
 },
 "LankaBangla 1st Balanced Unit Fund": {
 "cash": 23.24,
 "kind": "scan",
+"mark": "8dce18c2c25e7240",
 "note": "The report names BSRM Steels, but the value per share is exactly the DSE closing price of Bangladesh Steel Re-Rolling Mills, so it is shown as Bangladesh Steel Re-Rolling Mills.",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 28/12/2042": [
 "Govt Securities",
@@ -9737,7 +10211,7 @@ null,
 ],
 "LankaBangla Securities": [
 "Equity",
-null,
+"Miscellaneous",
 411825.0,
 8.91,
 4.24
@@ -9789,14 +10263,14 @@ null,
 null,
 null,
 9.0,
-9.0
+9.05
 ],
 "Term deposit - NCC Bank": [
 "Term Deposit",
 null,
 null,
 20.0,
-20.0
+20.2
 ],
 "United Power Generation & Distribution": [
 "Equity",
@@ -9806,12 +10280,18 @@ null,
 3.43
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/10/LB1stBUF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/10/LB1stBUF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
 },
 "LankaBangla Al-Arafah Shariah Unit Fund": {
 "cash": 27.06,
 "kind": "scan",
+"mark": "bfa84a0e4b09389c",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "Berger Paints Bangladesh": [
 "Equity",
@@ -9902,7 +10382,7 @@ null,
 null,
 null,
 10.0,
-10.0
+10.12
 ],
 "United Power Generation & Distribution": [
 "Equity",
@@ -9912,12 +10392,18 @@ null,
 6.17
 ]
 },
+"seen": [
+"https://lbamcl.com/wp-content/uploads/2026/10/LBASUF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
+],
+"total": "value",
 "url": "https://lbamcl.com/wp-content/uploads/2026/10/LBASUF-Quarterly-Portfolio-Statement-As-on-September-30-2026.pdf"
 },
 "SAML Income Unit Fund": {
 "cash": 67.6862,
 "kind": "scan",
+"mark": "ceee7d705c7a2532",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "2Y T-Bond 2026 (BD0926461023)": [
 "Govt Securities",
@@ -10088,12 +10574,18 @@ null,
 0.9498
 ]
 },
+"seen": [
+"https://shahjalalasset.com/storage/docoments/income_fund_portfolio_statement/29-10-2026-09-08-57-Portfolio Holding Report 30 September 2026_SAMLIUF.pdf"
+],
+"total": "cost",
 "url": "https://shahjalalasset.com/storage/docoments/income_fund_portfolio_statement/29-10-2026-09-08-57-Portfolio Holding Report 30 September 2026_SAMLIUF.pdf"
 },
 "Shanta Amanah Shariah Fund": {
 "cash": 60.63,
 "kind": "scan",
+"mark": "e16955b25f3a6973",
 "ok": true,
+"owed": 10.37,
 "rows": {
 "AIBL Mudaraba Perpetual Bond": [
 "Corporate Bond",
@@ -10194,12 +10686,18 @@ null,
 42.68
 ]
 },
+"seen": [
+"https://cms.shanta-aml.com/admin/uploads/documents/amanah-shariah/Udc6HsWubZKVMGz.pdf"
+],
+"total": "value",
 "url": "https://cms.shanta-aml.com/admin/uploads/documents/amanah-shariah/Udc6HsWubZKVMGz.pdf"
 },
 "Shanta First Income Unit Fund": {
 "cash": 168.64,
 "kind": "scan",
+"mark": "fd04b1bbc85a8fa9",
 "ok": true,
+"owed": 11.1,
 "rows": {
 "5Y T-Bond 2028 (BD0928461054)": [
 "Govt Securities",
@@ -10293,12 +10791,18 @@ null,
 79.25
 ]
 },
+"seen": [
+"https://cms.shanta-aml.com/admin/uploads/documents/first-income/RYKizHLvYFHUtlk.pdf"
+],
+"total": "value",
 "url": "https://cms.shanta-aml.com/admin/uploads/documents/first-income/RYKizHLvYFHUtlk.pdf"
 },
 "UCB Taqwa Growth Fund": {
 "cash": 15.5,
 "kind": "text",
+"mark": "b8b34428ffec463e",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "CIBRR-1 Socio-Economic Sukuk": [
 "Govt Securities",
@@ -10364,12 +10868,18 @@ null,
 9.7
 ]
 },
+"seen": [
+"https://admin.ucbasset.com/uploads/UCBTGF_30_Sep_2026_bead9516e2.pdf"
+],
+"total": "cost",
 "url": "https://admin.ucbasset.com/uploads/UCBTGF_30_Sep_2026_bead9516e2.pdf"
 },
 "VIPB Accelerated Income Unit Fund": {
 "cash": 3.97,
 "kind": "scan",
+"mark": "b9cbf18d1cecd55f",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "20Y T-Bond 2026 (BD0926441204)": [
 "Govt Securities",
@@ -10477,12 +10987,18 @@ null,
 7.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/5578d4c2-18f0-4ea3-a98e-09ca540ead85.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/5578d4c2-18f0-4ea3-a98e-09ca540ead85.pdf"
 },
 "VIPB Balanced Fund": {
 "cash": 17.43,
 "kind": "scan",
+"mark": "84a592500d00ca1b",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "APSCL Non-Convertible Bond": [
 "Corporate Bond",
@@ -10576,12 +11092,18 @@ null,
 13.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/2a7d69f2-eb90-4a71-8a36-6188bd0df185.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/2a7d69f2-eb90-4a71-8a36-6188bd0df185.pdf"
 },
 "VIPB Fixed Income Fund": {
 "cash": 27.14,
 "kind": "scan",
+"mark": "b587f9417c69ee79",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "10Y T-Bond 2032 (BD0932851100)": [
 "Govt Securities",
@@ -10668,12 +11190,18 @@ null,
 35.5
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/85b985d7-47c9-4144-ba8d-050d79caac13.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/85b985d7-47c9-4144-ba8d-050d79caac13.pdf"
 },
 "VIPB Growth Fund": {
 "cash": 5.85,
 "kind": "scan",
+"mark": "7fd9d5df185c3e22",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "APSCL Non-Convertible Bond": [
 "Corporate Bond",
@@ -10774,12 +11302,18 @@ null,
 13.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/b2dc6816-3570-42ea-a055-235944c65c68.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/b2dc6816-3570-42ea-a055-235944c65c68.pdf"
 },
 "VIPB NLI 1st Unit Fund": {
 "cash": 2.06,
 "kind": "scan",
+"mark": "81ee16b1eda62431",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "APSCL Non-Convertible Bond": [
 "Corporate Bond",
@@ -10887,12 +11421,18 @@ null,
 11.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/c71ed6be-d878-4560-b0e0-77db70b18fc5.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/c71ed6be-d878-4560-b0e0-77db70b18fc5.pdf"
 },
 "VIPB SEBL 1st Unit Fund": {
 "cash": 3.05,
 "kind": "scan",
+"mark": "b9219444f604f487",
 "ok": true,
+"owed": 0.0,
 "rows": {
 "APSCL Non-Convertible Bond": [
 "Corporate Bond",
@@ -11007,6 +11547,10 @@ null,
 20.0
 ]
 },
+"seen": [
+"https://cdn.vipbamc.com/cms/document/a25d7697-dc28-4c9a-8f0c-ee4de0441800.pdf"
+],
+"total": "cost",
 "url": "https://cdn.vipbamc.com/cms/document/a25d7697-dc28-4c9a-8f0c-ee4de0441800.pdf"
 }
 }

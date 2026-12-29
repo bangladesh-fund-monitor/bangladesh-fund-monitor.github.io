@@ -54,9 +54,10 @@ def main():
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=6)
     asked = event == "push" or event == "workflow_dispatch" and auto != "true"  # someone changed the site or pressed the button
     full = asked or reports_due(now, _moment(ROOT / "data" / "last_run.json", "checked"))
-    then = next_run(now, _moment(ROOT / "site" / "live.json", "asOf")) if os.environ.get("DSE_DATA", "full") == "full" else None
+    trial = dt.timedelta(hours=9)  # short trial outside trading hours, taken out straight after
+    then = next_run(now + trial, _moment(ROOT / "site" / "live.json", "asOf")) if os.environ.get("DSE_DATA", "full") == "full" else None
     print(f"prices_only={'false' if full else 'true'}")
-    print(f"until={int((then - dt.timedelta(hours=6)).replace(tzinfo=dt.timezone.utc).timestamp()) if then else ''}")
+    print(f"until={int((then - trial - dt.timedelta(hours=6)).replace(tzinfo=dt.timezone.utc).timestamp()) if then else ''}")
 
 
 if __name__ == "__main__":

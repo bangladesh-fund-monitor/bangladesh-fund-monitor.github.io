@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-29",
+ "quarters": [
+  "2026-03-31",
+  "2026-06-30",
+  "2026-09-30"
+ ],
+ "read": {
+  "2026-03-31": 30,
+  "2026-06-30": 30,
+  "2026-09-30": 30
+ },
+ "notes": [
+  "pipeline.companies: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1032)>",
+  "pipeline.market: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1032)>",
+  "LankaBangla 1st Balanced Unit Fund 2026-03-31: The report names BSRM Steels, but the value per share is exactly the DSE closing price of Bangladesh Steel Re-Rolling Mills, so it is shown as Bangladesh Steel Re-Rolling Mills.",
+  "CWT Community Bank Shariah Fund 2026-06-30: The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price.",
+  "CWT Emerging Bangladesh First Growth Fund 2026-06-30: The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price.",
+  "CWT Sadharan Bima Growth Fund 2026-06-30: The manager’s report prints share values against the wrong companies. They were matched to the right ones using units held and the DSE closing price. It lists units of Square Pharmaceuticals but no amount, and leaves it out of its own total, so it is shown here with units only.",
+  "LankaBangla 1st Balanced Unit Fund 2026-06-30: The report names BSRM Steels, but the value per share is exactly the DSE closing price of Bangladesh Steel Re-Rolling Mills, so it is shown as Bangladesh Steel Re-Rolling Mills.",
+  "LankaBangla 1st Balanced Unit Fund 2026-09-30: The report names BSRM Steels, but the value per share is exactly the DSE closing price of Bangladesh Steel Re-Rolling Mills, so it is shown as Bangladesh Steel Re-Rolling Mills.",
+  "live prices: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1032)>"
+ ]
+}

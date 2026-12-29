@@ -1,0 +1,85 @@
+name: Update the site
+
+# Prices: every 5 minutes (the fastest GitHub allows) while the Dhaka Stock Exchange is open, Sunday to Thursday, 10:00 to 14:30 in Dhaka.
+# Reports: every 3 hours, checking all fund managers for anything new.
+# To publish without share prices, add the repository variable DSE_DATA with the value "limited"
+# (Settings > Secrets and variables > Actions > Variables).
+# GitHub may start scheduled jobs some minutes late when it is busy.
+on:
+  schedule:
+    - cron: "*/5 4-8 * * 0-4"
+    - cron: "10 9 * * 0-4"
+    - cron: "17 */3 * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'schedule' || github.event.schedule == '17 */3 * * *' || vars.DSE_DATA != 'limited'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      DSE_DATA: ${{ vars.DSE_DATA || 'full' }}
+      # true for the price-only runs, which need no extra software and finish in seconds
+      PRICES_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule != '17 */3 * * *' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Refresh prices
+        id: prices
+        if: env.PRICES_ONLY == 'true'
+        # If the exchange cannot be reached, leave the published site as it is and try again next time.
+        run: |
+          python -m pipeline.build --offline
+          python -m pipeline.live && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "::warning::The exchange could not be read this time"
+
+      - name: Remember files already read
+        if: env.PRICES_ONLY != 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: reports-${{ github.run_id }}
+          restore-keys: reports-
+      - name: Install the report reader
+        if: env.PRICES_ONLY != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgl1 libglib2.0-0
+          pip install -q -r requirements.txt
+      - name: Check, read and verify reports
+        if: env.PRICES_ONLY != 'true'
+        run: |
+          python -m unittest discover -s tests
+          python -m pipeline.build
+      - name: Save what was learned
+        if: env.PRICES_ONLY != 'true'
+        run: |
+          git config user.name "site-updater"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -q -m "Update fund and market data" && git pull -q --rebase && git push -q)
+
+      - uses: actions/configure-pages@v5
+        if: env.PRICES_ONLY != 'true' || steps.prices.outputs.ok == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: env.PRICES_ONLY != 'true' || steps.prices.outputs.ok == 'true'
+        with:
+          path: site
+      - id: deploy
+        if: env.PRICES_ONLY != 'true' || steps.prices.outputs.ok == 'true'
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,120 @@
+"""Checks on the parts that must never go wrong. Run: python -m unittest discover -s tests"""
+import json
+import unittest
+from pathlib import Path
+
+from pipeline.build import problems_in, reorder, sister, wrong_prices
+from pipeline.live import read_home, read_prices
+from pipeline.names import govt_name, match
+from pipeline.parse import number, parse
+from pipeline.sources import period_of
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def words(*rows):
+    """A tiny page: each row is a list of cells, laid out in columns."""
+    return [{"x0": c * 200, "y0": r * 30, "x1": c * 200 + 150, "y1": r * 30 + 20, "t": t, "s": 1.0} for r, row in enumerate(rows) for c, t in enumerate(row) if t]
+
+
+def report(*rows):
+    return parse({"kind": "scan", "pages": [words(["Figure in million"], ["I. Investment in Capital Market Securities (Listed)"], ["A. Shares of Listed Companies"], *rows)]})
+
+
+GOOD = [["1", "BRACBANK", "75,000", "2.34", "4.94", "2.60", "111.11%"], ["2", "MARICO", "1,700", "4.29", "4.54", "0.25", "5.83%"],
+        ["3", "SQURPHARMA", "9,900", "2.16", "2.16", "(0.00)", "-0.12%"], ["4", "GP", "9,000", "3.00", "2.10", "(0.90)", "-30.00%"]]
+
+
+class Numbers(unittest.TestCase):
+    def test_formats(self):
+        for text, want in {"(1,234.50)": -1234.5, "-": 0, "2,475.98": 2475.98, "C.64": 0.64, ".144,670": 144670, "-5.38%": -5.38, "BRAC": None}.items():
+            self.assertEqual(number(text), want, text)
+        self.assertEqual(number("6.756,595", whole=True), 6756595)
+
+
+class Names(unittest.TestCase):
+    def test_same_company_however_written(self):
+        for text in ("BRACBANK", "BRAC Bank PLC.", "Bank BRAC Bank Limited"):
+            self.assertEqual(match(text)[0], "BRAC Bank")
+        self.assertEqual(match("BSCPLC")[0], "Bangladesh Submarine Cables")
+        self.assertEqual(match("BSC")[0], "Bangladesh Shipping Corporation")
+        self.assertEqual(match("CBL Subordinated Bond")[0], match("City Bank 5th Corporate Bond")[0])
+
+    def test_same_bond_however_written(self):
+        self.assertEqual(govt_name("TB15Y0339"), govt_name("15Y Govt. Treasury Bond (BD0939371151)"))
+        self.assertEqual(govt_name("91D T-Bill 14/12/2026"), "91-day T-Bill 14/12/2026")
+
+
+class Periods(unittest.TestCase):
+    def test_dates_in_file_names(self):
+        for name in ("Portfolio_Statement_2026_09_30.pdf", "MF1-Portfolio-Statement-as-of-Sept-30-2026.pdf", "Q1 Portfolio Statement - Sep 2026.pdf", "29-10-2026-09-08-57-Portfolio Holding Report 30 September 2026.pdf"):
+            self.assertEqual(period_of(name), "2026-09-30", name)
+        self.assertEqual(period_of("19-05-2026-06-31-52-Portfolio Holding Report 30 September 2025.pdf"), "2025-09-30")
+
+
+class Safety(unittest.TestCase):
+    def test_good_report_is_accepted(self):
+        got = report(*GOOD, ["", "Sub-Total", "", "11.79", "13.74", "1.95"])
+        self.assertEqual([r["name"] for r in got["rows"]], ["BRAC Bank", "Marico Bangladesh", "Square Pharmaceuticals", "Grameenphone"])
+        self.assertEqual(problems_in(got), [])
+
+    def test_missing_row_is_held(self):
+        self.assertTrue(problems_in(report(*GOOD, ["", "Sub-Total", "", "21.79", "25.74", "3.95"])))
+
+    def test_misread_figure_is_repaired(self):
+        rows = [GOOD[0], ["2", "MARICO", "1,700", "4.20", "4.54", "0.25", "5.83%"], *GOOD[2:]]
+        self.assertAlmostEqual(report(*rows, ["", "Sub-Total", "", "11.79", "13.74", "1.95"])["rows"][1]["cost"], 4.29, places=2)
+
+    def test_unreadable_report_is_held(self):
+        self.assertTrue(problems_in(report(["1", "???", "x"])))
+
+
+class Prices(unittest.TestCase):
+    CLOSES = {"BRACBANK": 65.5, "MARICO": 2771.2, "ROBI": 32.6, "GP": 259.6, "BSRMLTD": 105.65, "BSRMSTEEL": 86.6}
+
+    def rows(self, **values):
+        units = {"BRAC Bank": 132000, "Marico Bangladesh": 4035, "Robi Axiata": 325500, "Grameenphone": 10000}
+        return {n: ["Equity", None, u, 1.0, v] for (n, u), v in zip(units.items(), values.values())}
+
+    def test_right_report_agrees_with_the_exchange(self):
+        self.assertEqual(wrong_prices(self.rows(a=8.65, b=11.18, c=10.61, d=2.60), self.CLOSES), [])
+
+    def test_scrambled_report_is_put_right(self):
+        mixed = self.rows(a=11.18, b=10.61, c=2.60, d=8.65)
+        self.assertEqual(len(wrong_prices(mixed, self.CLOSES)), 4)
+        fixed, missing = reorder(mixed, self.CLOSES)
+        self.assertEqual([v[4] for v in fixed.values()], [8.65, 11.18, 10.61, 2.60])
+        self.assertIsNone(missing)
+
+    def test_hopeless_report_is_not_guessed(self):
+        self.assertIsNone(reorder(self.rows(a=1.0, b=2.0, c=3.0, d=4.0), self.CLOSES))
+
+    def test_wrong_sister_company(self):
+        self.assertEqual(sister("BSRM Steels", 105.6, self.CLOSES), "Bangladesh Steel Re-Rolling Mills")
+
+
+class Live(unittest.TestCase):
+    def test_prices(self):
+        page = '<a href="displayCompany.php?name=BRACBANK" class="ab1"> BRACBANK </a> </td>' + "".join(f"<td>{v}</td>" for v in ("68.3", "68.4", "67.8", "68.2", "67.9", "0.4"))
+        self.assertEqual(read_prices(page, True)["BRACBANK"], [68.3, 67.9])
+        self.assertEqual(read_prices(page, False)["BRACBANK"], [68.2, 67.9])
+
+    def test_changed_page_is_refused(self):
+        with self.assertRaises(ValueError):
+            read_home("<html>something else</html>")
+
+
+class SavedData(unittest.TestCase):
+    def test_every_saved_quarter_is_believable(self):
+        path = ROOT / "data" / "holdings.json"
+        if not path.exists():
+            self.skipTest("no data yet")
+        for quarter, funds in json.loads(path.read_text(encoding="utf-8")).items():
+            for fund, entry in funds.items():
+                if entry["ok"]:
+                    self.assertGreater(sum(v[3] for v in entry["rows"].values()), 10, f"{fund} {quarter}")
+                    self.assertGreaterEqual(entry["cash"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -5,13 +5,15 @@ A website that shows what 30 Bangladeshi mutual funds hold, buy and sell. It upd
 **How it works**
 
 1. Every 3 hours, a job looks at each fund manager's website for new quarterly portfolio statements.
-2. It reads them, including scanned ones, then checks each one twice: the rows must add up to the totals printed in the report, and every share must agree with the official DSE closing price that day. A report that fails is held back, and the site says so.
-3. It refreshes share prices and the DSEX every 5 minutes while the exchange is open. The optional relay in `relay/` brings this under a minute.
+2. It reads them, including scanned ones, then checks each one twice: the rows must add up to the totals printed in the report, and every share must agree with the official DSE closing price that day. A report that fails, or cannot be checked because the closing prices are missing, is held back, and the site says so.
+3. When the exchange's price pages can be read, it refreshes share prices and the DSEX every 5 minutes while the exchange is open. The optional relay in `relay/` brings this under a minute.
 4. The pages are rebuilt and published.
 
 A new quarter appears once 27 of the 30 funds have reported, or 75 days after the quarter ends.
 
 **Share prices**
+
+On 29 December 2026 the exchange's older site (old.dsebd.org), which prices are read from, began serving an expired security certificate, so prices are missing until that is repaired. The certificate check must stay on. The newer site (www.dse.com.bd) turns automated readers away, and its terms require written permission, so it is not used.
 
 The site shows share prices and the DSEX from the Dhaka Stock Exchange, for non-commercial use. DSE's copyright page asks for its written permission before its content is shown on another website. If it ever objects, one setting removes the prices: in Settings → Secrets and variables → Actions → Variables, add `DSE_DATA` with the value `limited`. The site then shows fund data and month-end index values only.
 

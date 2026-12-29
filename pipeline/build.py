@@ -82,6 +82,13 @@ def wrong_prices(rows, closes):
     return out
 
 
+def unpriced(fund, rows, closes):
+    """Why a report must wait: it holds shares and there are no closing prices to check them against."""
+    if closes or MANAGER.get(fund) == "ICL" or not any(cls == "Equity" for cls, *_ in rows.values()):
+        return []
+    return ["waiting for the exchange's closing prices, to check each share's value"]
+
+
 def reorder(rows, closes):
     """Some reports print the right amounts against the wrong shares. Units x closing price shows which belongs where.
 
@@ -168,6 +175,7 @@ def collect(today):
                     parsed, why = second, why2
             except Exception as exc:
                 log.append(f"{fund} {quarter}: second reading failed: {exc}")
+        why = why or unpriced(fund, combine(parsed), market.closes_on(quarter))
         if why and have.get(fund, {}).get("ok"):
             continue
         have[fund] = {"ok": not why, "url": url, "kind": parsed["kind"], "cash": round(parsed["cash"], 4), "rows": combine(parsed)}
@@ -200,6 +208,7 @@ def collect(today):
                 log.append(f"{fund} {quarter}: held for checking - {text}")
             else:
                 log.append(f"{fund} {quarter}: printed as such by the manager - {text}")
+    log += [f"closing prices for {quarter}: {reason}" for quarter, reason in market.missed.items()]
     HOLDINGS.parent.mkdir(exist_ok=True)
     HOLDINGS.write_text(json.dumps(saved, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return saved, log
@@ -225,18 +234,19 @@ def dsex_block(days, quarters, today):
     year, month = int(quarters[0][:4]), int(quarters[0][5:7]) - 2
     stop = (today.year, (today.month - 1) // 3 * 3 + 3)
     across = quarters[0][:4] != str(today.year)
-    months, bands = [], []
+    months, bands, newest = [], [], max(days)
     while (year, month) <= stop:
         day, close = ends.get((year, month), (None, None))
         q = (month - 1) // 3 + 1
         end = f"{year}-{('03-31', '06-30', '09-30', '12-31')[q - 1]}"
-        final = (year, month) < (today.year, today.month)
+        final = newest > f"{year}-{month:02d}-31"  # only once a later day is known, so a stalled index is never shown as a month-end
+        until = int(day[8:]) if day and (year, month) < (today.year, today.month) else today.day
         months.append({"label": MONTHS[month - 1], "year": year, "close": close, "final": final,
-                       "part": 1 if final else round(min(1.0, today.day / 31), 3), "quarter": pretty(end) if month % 3 == 0 and end in quarters else None})
+                       "part": 1 if final else round(min(1.0, until / 31), 3), "quarter": pretty(end) if month % 3 == 0 and end in quarters else None})
         if month % 3 == 1:
             bands.append({"label": f"Q{q}" + (f" ’{year % 100:02d}" if across else "") + ("" if end in quarters else " (pending)"), "months": 3})
         year, month = (year, month + 1) if month < 12 else (year + 1, 1)
-    at = [days[max(d for d in days if d <= q)] for q in quarters]
+    at = [days[max(d for d in days if d <= q)] if newest >= q else None for q in quarters]  # None: the index has not been read that far
     start = f"{quarters[0][:4]}-{int(quarters[0][5:7]) - 2:02d}-01"
     limited = DSE_DATA != "full"
     keep = {m[0] for m in ends.values()} | {max(d for d in days if d <= q) for q in quarters} if limited else set(days)

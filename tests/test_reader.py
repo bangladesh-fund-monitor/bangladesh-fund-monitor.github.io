@@ -1,9 +1,12 @@
 """Checks on the parts that must never go wrong. Run: python -m unittest discover -s tests"""
+import datetime as dt
 import json
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from pipeline.build import problems_in, reorder, sister, wrong_prices
+from pipeline import market
+from pipeline.build import dsex_block, problems_in, reorder, sister, unpriced, wrong_prices
 from pipeline.live import read_home, read_prices
 from pipeline.names import govt_name, match
 from pipeline.parse import number, parse
@@ -50,6 +53,26 @@ class Periods(unittest.TestCase):
         for name in ("Portfolio_Statement_2026_09_30.pdf", "MF1-Portfolio-Statement-as-of-Sept-30-2026.pdf", "Q1 Portfolio Statement - Sep 2026.pdf", "29-10-2026-09-08-57-Portfolio Holding Report 30 September 2026.pdf"):
             self.assertEqual(period_of(name), "2026-09-30", name)
         self.assertEqual(period_of("19-05-2026-06-31-52-Portfolio Holding Report 30 September 2025.pdf"), "2025-09-30")
+
+
+class ExchangeDown(unittest.TestCase):
+    def test_no_closing_prices_means_wait_not_pass(self):
+        with mock.patch.object(market, "fetch_text", side_effect=OSError("certificate has expired")) as asked, mock.patch.dict(market.missed, clear=True):
+            self.assertEqual([market.closes_on("2099-12-31") for _ in range(30)], [{}] * 30)
+            self.assertEqual(asked.call_count, 1)  # tried once, not once per report
+        shares, bonds = {"BRAC Bank": ["Equity", "Bank", 100, 1, 1]}, {"5Y Bond": ["Govt Securities", "", 100, 1, 1]}
+        self.assertTrue(unpriced("a fund", shares, {}))
+        self.assertFalse(unpriced("a fund", shares, {"BRACBANK": 68.3}))
+        self.assertFalse(unpriced("a fund", bonds, {}))
+
+    def test_a_stalled_index_is_not_a_quarter_end(self):
+        days, quarters = {"2026-09-30": 5000.0, "2026-12-29": 5687.72}, ["2026-09-30", "2026-12-31"]
+        stalled = dsex_block(days, quarters, dt.date(2027, 2, 20))
+        self.assertEqual(stalled["atQuarter"], [5000.0, None])
+        self.assertFalse(next(m for m in stalled["months"] if m["label"] == "Dec")["final"])
+        fine = dsex_block({**days, "2026-12-30": 5700.0, "2027-01-03": 5710.0}, quarters, dt.date(2027, 1, 4))
+        self.assertEqual(fine["atQuarter"], [5000.0, 5700.0])
+        self.assertTrue(next(m for m in fine["months"] if m["label"] == "Dec")["final"])
 
 
 class Safety(unittest.TestCase):

@@ -37,13 +37,24 @@ def refresh(today=None, since="2025-12-01"):
     return days
 
 
+missed = {}  # quarter-ends whose closing prices could not be fetched in this run, and why; each is tried once per run
+
+
 def closes_on(day):
-    """{code: official closing price} on the last trading day up to the given date. Fetched once and kept."""
+    """{code: official closing price} on the last trading day up to the given date. Fetched once and kept.
+
+    Empty when the exchange cannot be read. Callers must then hold share reports, not skip the check.
+    """
     saved = json.loads(CLOSES.read_text(encoding="utf-8")) if CLOSES.exists() else {}
-    if day not in saved:
+    if day not in saved and day not in missed:
+        missed[day] = "no closing prices found"
         for back in range(8):
             date = (dt.date.fromisoformat(day) - dt.timedelta(days=back)).isoformat()
-            page = fetch_text(DAY.format(date), timeout=60)
+            try:
+                page = fetch_text(DAY.format(date), timeout=60)
+            except Exception as exc:
+                missed[day] = str(exc)
+                break
             found = {}
             for m in re.finditer(r"displayCompany\.php\?name=([^\"']+)[\"'][^>]*>\s*[^<]*</a>\s*</td>((?:\s*<td[^>]*>[^<]*</td>){6})", page):
                 last, _high, _low, _open, close, before = [float(x.replace(",", "") or 0) for x in re.findall(r"<td[^>]*>\s*([\d,.]*)\s*</td>", m[2])]
@@ -52,6 +63,7 @@ def closes_on(day):
             if len(found) > 200:
                 saved[day] = found
                 CLOSES.write_text(json.dumps(saved, indent=0, sort_keys=True), encoding="utf-8")
+                del missed[day]
                 break
     return saved.get(day, {})
 

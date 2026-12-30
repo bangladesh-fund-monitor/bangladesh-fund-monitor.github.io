@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import re
 import sys
+import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -59,10 +60,13 @@ def trading(moment, now=None):
     return moment.date() == now.date() and dt.time(10, 0) <= now.time() < dt.time(14, 30)
 
 
+INDEX = re.compile(r"DSE<font[^>]*>X</font>\s*Index</div>\s*<div[^>]*>\s*([\d,.]+)\s*</div>\s*<div[^>]*>\s*(-?[\d,.]+)\s*<")
+
+
 def read_home(page, now=None):
     """Whether the market is open, index value and change, and today's path of the index."""
     updated = re.search(r"Last update on\s*(\w{3} \d{1,2}, \d{4}) at (\d{1,2}:\d{2}) ([AP]M)", page)
-    index = re.search(r"DSE<font[^>]*>X</font>\s*Index</div>\s*<div[^>]*>\s*([\d,.]+)\s*</div>\s*<div[^>]*>\s*(-?[\d,.]+)", page)
+    index = INDEX.search(page)
     block = re.search(r"var index_value_dsbi\s*=(.*?);", page, re.S)
     path = re.findall(r"(\d{4}-\d\d-\d\d) (\d\d:\d\d),([\d.]+)", block[1]) if block else []
     if not (updated and index):
@@ -92,37 +96,51 @@ def newest_known(now=None):
 STAMP = re.compile(r"(?:Last update on|Latest Share Price On)\s*(\w{3} \d{1,2}, \d{4}) at (\d{1,2}:\d{2}) ([AP]M)")
 
 
-def _fetch(path, floor, end):
+def _fetch(path, floor, end, check=None, stop=None):
     """(time printed on the page, the page), or (time, None) when it is older than `floor`.
 
     The exchange sends pages slowly when it is busy, so an old one is dropped as soon as its date has arrived.
+    With `check`, a function that raises when the prices so far belong to another day, the page may also be cut
+    short: once the index has come, the chart at its end is waited for only 10 seconds more.
     """
     request = urllib.request.Request(EXCHANGE + path, headers=READER)
-    data, moment, soon = b"", None, time.monotonic() + 45
-    with urllib.request.urlopen(request, timeout=20) as answer:
+    data, moment, soon, cut = b"", None, time.monotonic() + 45, None
+    with urllib.request.urlopen(request, timeout=12 if check else 20) as answer:
         while True:
-            part = answer.read1(65536)
+            try:
+                part = answer.read1(65536)
+            except OSError:
+                if not cut:
+                    raise
+                break
             data += part
+            text = data.decode("utf-8", "replace")
             if not moment:
-                stamp = STAMP.search(data.decode("utf-8", "replace"))
+                stamp = STAMP.search(text)
                 moment = stamp and dt.datetime.strptime(" ".join(stamp.groups()), "%b %d, %Y %I:%M %p")
                 if moment and moment < floor:
                     return moment, None
-            if not part:
+                if check:
+                    check(text)
+            if check and moment and not cut and INDEX.search(text):
+                cut = time.monotonic() + 10
+            if not part or cut and time.monotonic() > cut:
                 break
+            if stop and stop.is_set():
+                raise TimeoutError("no longer needed")
             if time.monotonic() > (end if moment else min(soon, end)):  # a page known to be current is worth waiting for
                 raise TimeoutError("the exchange sent the page too slowly")
-    if not moment or b"</html>" not in data.lower():
+    if not moment or not cut and b"</html>" not in data.lower():
         raise ValueError("the exchange sent an incomplete page")
     return moment, data.decode("utf-8", "replace")
 
 
-def _newest(path, floor, end, seen):
+def _newest(path, floor, end, seen, check=None, stop=None):
     """Ask for a page until one is recent enough, a little less often each time. Returns (time, page), or None when time is up."""
     pause = 1.0
-    while time.monotonic() < end:
+    while time.monotonic() < end and not (stop and stop.is_set()):
         try:
-            moment, page = _fetch(path, floor, end)
+            moment, page = _fetch(path, floor, end, check, stop)
             seen.add(f"{path} of {moment:%d %b %Y %H:%M}")
             if page:
                 return moment, page
@@ -131,6 +149,20 @@ def _newest(path, floor, end, seen):
         time.sleep(pause)
         pause = min(pause + 1, 6)
     return None
+
+
+def _race(path, floor, end, seen, check):
+    """Two readers ask for the same page, as different servers may answer them. The first good page wins."""
+    stop = threading.Event()
+
+    def reader(_n):
+        found = None if stop.is_set() else _newest(path, floor, end, seen, check, stop)
+        if found:
+            stop.set()
+        return found
+
+    with ThreadPoolExecutor(2) as pool:
+        return max(filter(None, pool.map(reader, range(2))), key=lambda found: found[0], default=None)
 
 
 def read_both(limit=240):
@@ -162,13 +194,24 @@ def read_quick(shown, limit=240):
     A share not traded yet keeps the price it has. Returns the same as a full reading: (home, prices, up/down/same).
     """
     seen, end = set(), time.monotonic() + limit
-    found = _newest(HOME, newest_known(), end, seen)
+
+    def same_day(page, least=5):
+        """Yesterday's closes, worked out from the page, must be the ones read this morning."""
+        band = read_ticker(page)
+        both = [code for code in shown["prices"] if code in band]
+        if len(both) >= least and sum(abs(band[c][1] - shown["prices"][c][1]) > 0.011 for c in both) > 0.2 * len(both):
+            raise ValueError("prices of another day")
+        return band, both
+
+    found = _race(HOME, newest_known(), end, seen, same_day)
     if not found:
         raise ValueError(f"no current home page from the exchange ({'; '.join(sorted(seen))}); keeping the previous prices")
-    home, traded = read_home(found[1]), read_ticker(found[1])
-    both = [code for code in shown["prices"] if code in traded]
-    if len(both) < 10 or sum(abs(traded[c][1] - shown["prices"][c][1]) > 0.011 for c in both) > 0.1 * len(both):
-        raise ValueError("the prices on the exchange's home page do not fit this morning's list; keeping the previous ones")
+    home, (traded, both) = read_home(found[1]), same_day(found[1])
+    if len(both) < 10:
+        raise ValueError("too few prices on the exchange's home page; keeping the previous ones")
+    if len(home["minutes"]) < 2:  # the page was cut short before its chart: carry on the one already shown
+        now = [f"{home['moment']:%H:%M}", home["value"]]
+        home["minutes"] = [m for m in shown["dsex"]["minutes"] if m[0] < now[0]] + [now]
     up, down = sum(a > b for a, b in traded.values()), sum(a < b for a, b in traded.values())
     return home, {**shown["prices"], **traded}, [up, down, max(sum(shown["moves"]) - up - down, 0)]
 

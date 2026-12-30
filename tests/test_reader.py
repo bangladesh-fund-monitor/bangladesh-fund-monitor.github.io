@@ -94,7 +94,7 @@ class ExchangeDown(unittest.TestCase):
         def run(prices, home, limit=5):  # what the servers answer, in turn; the last answer repeats
             answers, asked = {live.PRICES: prices, live.HOME: home}, {live.PRICES: 0, live.HOME: 0}
 
-            def fetch(path, floor, _end):
+            def fetch(path, floor, _end, *_more):
                 moment = answers[path][min(asked[path], len(answers[path]) - 1)]
                 asked[path] += 1
                 if moment is None:
@@ -274,13 +274,15 @@ class Live(unittest.TestCase):
         self.assertEqual(live.read_ticker(page), {"GP": [231.8, 231.0], "BRACBANK": [68.1, 68.3], "RECKITTBEN": [3410.5, 3410.5]})
 
     def quick(self, traded):
-        shown = {"prices": {f"S{n}": [10.0, 10.0] for n in range(20)}, "moves": [0, 0, 395]}
+        shown = {"prices": {f"S{n}": [10.0, 10.0] for n in range(20)}, "moves": [0, 0, 395], "dsex": {"minutes": [["10:00", 5690.0], ["10:57", 5700.0]]}}
         home = dt.datetime(2026, 12, 30, 11, 0)
-        with mock.patch.object(live, "_newest", return_value=(home, "page")), mock.patch.object(live, "read_home", return_value={"moment": home}), mock.patch.object(live, "read_ticker", return_value=traded):
+        with mock.patch.object(live, "_race", return_value=(home, "page")), mock.patch.object(live, "read_ticker", return_value=traded), \
+                mock.patch.object(live, "read_home", return_value={"moment": home, "value": 5710.0, "minutes": []}):
             return live.read_quick(shown)
 
     def test_untraded_shares_keep_their_price_during_the_day(self):
-        _home, prices, moves = self.quick({f"S{n}": [11.0 if n < 9 else 9.0, 10.0] for n in range(12)})
+        home, prices, moves = self.quick({f"S{n}": [11.0 if n < 9 else 9.0, 10.0] for n in range(12)})
+        self.assertEqual(home["minutes"], [["10:00", 5690.0], ["10:57", 5700.0], ["11:00", 5710.0]])  # a page cut short adds one point to the chart
         self.assertEqual((prices["S0"], prices["S11"], prices["S19"], moves), ([11.0, 10.0], [9.0, 10.0], [10.0, 10.0], [9, 3, 383]))
 
     def test_home_page_of_another_day_is_refused(self):

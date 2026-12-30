@@ -11,8 +11,6 @@
   "2026-09-30": 30
  },
  "compared": "2026-12-30",
- "checked": "2026-12-30T10:34",
- "notes": [
-  "pipeline.companies: HTTP Error 502: Bad Gateway"
- ]
+ "checked": "2026-12-30T14:33",
+ "notes": []
 }

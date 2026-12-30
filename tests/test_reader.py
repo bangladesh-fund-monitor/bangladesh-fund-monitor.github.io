@@ -104,10 +104,18 @@ class ExchangeDown(unittest.TestCase):
                 run.n = 0
                 return live.read_both()
 
-        self.assertEqual(run((old, old), (new, old), (old, new), (new, new))[0]["moment"].date(), dt.date(2026, 12, 29))
-        self.assertEqual(run.n, 4)
+        self.assertEqual(run((old, old), (new, new))[0]["moment"].date(), dt.date(2026, 12, 29))
+        self.assertEqual(run.n, 2)
+        home_page, prices_page = run((old, old), (new, old), (old, new))  # today's two pages may come from different servers
+        self.assertEqual((home_page["moment"].date(), prices_page, run.n), (dt.date(2026, 12, 29), page[new], 3))
         self.assertRaises(ValueError, run, (old, old))
         self.assertRaises(ValueError, run, (new, old))
+
+    def test_yesterdays_close_stays_until_trading_begins(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(live, "OUT", Path(folder) / "live.json"):
+            live.OUT.write_text('{"asOf": "2026-12-29T15:10"}', encoding="utf-8")
+            with mock.patch.object(live, "read_both", return_value=({"moment": dt.datetime(2026, 12, 30, 6, 30), "minutes": [], "open": False}, "")):
+                self.assertEqual(live.refresh()[0]["asOf"], "2026-12-29T15:10")
 
     def test_open_or_closed_goes_by_dhaka_time(self):
         last = dt.datetime(2026, 12, 30, 11, 5)
@@ -209,7 +217,7 @@ class Clock(unittest.TestCase):
 
     def test_each_run_starts_the_next_through_the_trading_day(self):
         today = self.WED(11, 5)
-        for now, want in (((8, 40), None), ((8, 46), (10, 1)), ((10, 0), (10, 1)), ((10, 1), (10, 5)), ((11, 7), (11, 10)), ((14, 29), (14, 30)), ((14, 30), (15, 12)), ((15, 12), None), ((21, 0), None)):
+        for now, want in (((6, 20), None), ((6, 40), (10, 1)), ((10, 0), (10, 1)), ((10, 1), (10, 5)), ((11, 7), (11, 10)), ((14, 29), (14, 30)), ((14, 30), (15, 12)), ((15, 12), None), ((21, 0), None)):
             self.assertEqual(next_run(self.WED(*now), today), want and self.WED(*want), now)
         self.assertIsNone(next_run(dt.datetime(2027, 1, 1, 11, 0)))  # Friday
         self.assertIsNotNone(next_run(dt.datetime(2027, 1, 3, 11, 0)))  # Sunday

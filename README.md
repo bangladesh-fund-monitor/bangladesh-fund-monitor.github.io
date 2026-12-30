@@ -9,7 +9,7 @@ A website that shows what 30 Bangladeshi mutual funds hold, buy and sell. It upd
 3. When the exchange's price pages can be read, it refreshes share prices and the DSEX about every 5 minutes while the exchange is open.
 4. The pages are rebuilt and published.
 
-GitHub starts timed jobs late, or skips some, when it is busy. So each run works out what is due (`pipeline/clock.py`), and while the exchange is open each run starts the next one. The timers in `update.yml` only start the day, and take over if that chain is broken. To start an update by hand, open the Actions tab, choose "Update the site" and press "Run workflow".
+GitHub starts timed jobs late, or skips some, when it is busy. So each run works out what is due (`pipeline/clock.py`), and while the exchange is open each run starts the next one. The timers in `update.yml` start the day (whichever runs in the 3½ hours before the opening waits for it), and take over if that chain is broken. To start an update by hand, open the Actions tab, choose "Update the site" and press "Run workflow".
 
 A new quarter appears once 27 of the 30 funds have reported, or 75 days after the quarter ends.
 
@@ -17,7 +17,7 @@ A new quarter appears once 27 of the 30 funds have reported, or 75 days after th
 
 Prices are read from the exchange's older site, which moved to old.dse.com.bd on 29 December 2026. The reader names itself as a program and does not pretend to be a browser. Since the move the site has had some faults, and the reader allows for them:
 
-- One of its servers is stuck on 10 November 2025. Figures are used only when both price pages carry the same date and that date is not older than what is already known. Otherwise the last good prices stay, with their date and time.
+- Its servers do not agree: one is stuck on 10 November 2025, and in the morning another still has the day before. The newest pages are used, and only when both price pages carry the same date and that date is not older than what is already known. Otherwise the last good prices stay, with their date and time.
 - Its open/closed label runs 6 hours late, so that is worked out from Dhaka time.
 - Its closing price archive is slow, so closing prices are saved each evening in the last days of a quarter.
 

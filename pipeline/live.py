@@ -70,27 +70,47 @@ def newest_known():
     return max(seen, default=dt.datetime.min)
 
 
-def read_both(tries=8):
-    """The two pages, only once they agree and are up to date.
+def _page(path):
+    try:
+        return fetch_exchange(path)
+    except Exception:
+        return None  # another try follows
 
-    Several servers answer for the exchange, and since 29 December 2026 one of them has been stuck on 10 November 2025.
+
+def read_both(tries=12):
+    """The newest home page and price page, only once they are of the same day and not older than what is already known.
+
+    Several servers answer for the exchange and they do not agree: since 29 December 2026 one has been stuck on
+    10 November 2025, and in the morning another still has yesterday's page. So the newest of each kind is kept
+    while asking again, until two of them belong together.
     """
-    floor, seen = newest_known(), []
+    floor, home, prices, seen = newest_known(), None, None, set()
+    fits = lambda: home and prices and home["moment"].date() == prices[0].date() and min(home["moment"], prices[0]) >= floor
     for attempt in range(tries):
         if attempt:
             time.sleep(1.5)
         with ThreadPoolExecutor(2) as pool:
-            prices_page, home_page = pool.map(fetch_exchange, (PRICES, HOME))
-        home, stamp = read_home(home_page), re.search(r"Latest Share Price On (\w{3} \d{1,2}, \d{4})", prices_page)
-        day = dt.datetime.strptime(stamp[1], "%b %d, %Y").date() if stamp else None
-        if day == home["moment"].date() and home["moment"] >= floor:
-            return home, prices_page
-        seen.append(f"{home['moment']:%d %b %Y %H:%M} with prices of {day}")
-    raise ValueError(f"the exchange sent only old or mismatched figures ({'; '.join(sorted(set(seen)))}); keeping the previous ones")
+            prices_page, home_page = pool.map(_page, (PRICES, HOME))
+        if home_page:
+            new = read_home(home_page)
+            seen.add(f"index of {new['moment']:%d %b %Y %H:%M}")
+            home = max(home or new, new, key=lambda h: h["moment"])
+        stamp = re.search(r"Latest Share Price On (\w{3} \d{1,2}, \d{4}) at (\d{1,2}:\d{2}) ([AP]M)", prices_page or "")
+        if stamp:
+            when = dt.datetime.strptime(" ".join(stamp.groups()), "%b %d, %Y %I:%M %p")
+            seen.add(f"prices of {when:%d %b %Y %H:%M}")
+            prices = max(prices or (when, prices_page), (when, prices_page), key=lambda p: p[0])
+        if fits() and abs(home["moment"] - prices[0]) <= dt.timedelta(minutes=10):
+            break
+    if not fits():
+        raise ValueError(f"the exchange sent only old or mismatched figures ({'; '.join(sorted(seen)) or 'no answer'}); keeping the previous ones")
+    return {**home, "moment": min(home["moment"], prices[0])}, prices[1]
 
 
 def refresh():
     home, prices_page = read_both()
+    if not home["minutes"] and home["moment"].time() < dt.time(10, 0) and OUT.exists():
+        return json.loads(OUT.read_text(encoding="utf-8")), []  # today's page is up but trading has not begun: yesterday's close stays
     prices = read_prices(prices_page, home["open"])
     if len(prices) < 200:
         raise ValueError(f"only {len(prices)} prices found; keeping the previous ones")

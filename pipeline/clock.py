@@ -14,7 +14,7 @@ from .cache import ROOT
 
 FIRST, SHUT, SETTLED = dt.time(10, 1), dt.time(14, 30), dt.time(15, 12)  # Dhaka: first prices, close, final prices
 STEP = 5                              # minutes between price updates, the fastest GitHub allows
-AHEAD = dt.timedelta(minutes=75)      # a run this close to the opening waits for it
+AHEAD = dt.timedelta(hours=3, minutes=30)  # a run this close to the opening waits for it; GitHub's timers can be hours late
 REPORTS = dt.timedelta(hours=2, minutes=50)
 
 

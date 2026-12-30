@@ -32,7 +32,7 @@ jobs:
   update:
     # one at a time
     concurrency:
-      group: publish
+      group: site
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 45

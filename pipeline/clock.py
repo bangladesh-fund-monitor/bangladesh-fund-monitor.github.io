@@ -58,7 +58,8 @@ def main():
     event, auto = (sys.argv[1:] + ["", ""])[:2]
     now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=6)
     asked = event == "push" or event == "workflow_dispatch" and auto != "true"  # someone changed the site or pressed the button
-    full = asked or reports_due(now, _moment(ROOT / "data" / "last_run.json", "checked"))
+    busy = trading_day(now.date()) and FIRST <= now.time() < SHUT  # then only the pages and prices are renewed, whoever asks
+    full = asked and not busy or reports_due(now, _moment(ROOT / "data" / "last_run.json", "checked"))
     then = next_run(now, _moment(ROOT / "site" / "live.json", "asOf")) if os.environ.get("DSE_DATA", "full") == "full" else None
     print(f"prices_only={'false' if full else 'true'}")
     print(f"until={int((then - dt.timedelta(hours=6)).replace(tzinfo=dt.timezone.utc).timestamp()) if then else ''}")

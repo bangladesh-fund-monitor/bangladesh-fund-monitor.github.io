@@ -559,9 +559,11 @@ await pull();
 strip();
 show(location.hash.slice(1) || 'overview');
 // New prices are picked up while the page is open. The page is redrawn only when nobody is typing or choosing.
-setInterval(async () => {
+async function renew() {
   if (document.hidden || !(await pull())) return;
   strip();
   if (!main.contains(document.activeElement) && !box.classList.contains('on')) show(page, true);
-}, RELAY ? 30000 : 60000);
+}
+setInterval(renew, RELAY ? 30000 : 60000);
+document.addEventListener('visibilitychange', renew); // a tab left in the background catches up as soon as it is looked at
 })();

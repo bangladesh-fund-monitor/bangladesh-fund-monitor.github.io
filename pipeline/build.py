@@ -10,7 +10,7 @@ import os
 import re
 import sys
 
-from . import cache, companies, live, market
+from . import cache, companies, live, market, nav, returns
 from .cache import ROOT
 from .funds import MANAGER, NAMES, TYPE, TYPE_NOTE
 from .logos import logo_for, manager_logo
@@ -21,6 +21,7 @@ from .sources import find_reports
 HOLDINGS = ROOT / "data" / "holdings.json"  # every accepted report, by quarter then fund
 LOG = ROOT / "data" / "last_run.json"
 OUT = ROOT / "site" / "data.json"
+PRICES = ROOT / "site" / "nav.json"
 FIRST = "2026-03-31"       # earliest quarter to collect
 ENOUGH = 0.9               # show a new quarter once this share of funds has reported...
 # "full" shows live prices and the daily index. "limited" leaves share prices out and keeps only month-end index values.
@@ -323,6 +324,15 @@ def write_site(saved, days, today):
     return data
 
 
+def write_prices(days, today):
+    """Write site/nav.json: unit prices, returns and growth lines. Returns notes about anything held back."""
+    funds, log = returns.build(nav.load(), days, today)
+    shown = returns.thin(days, max(days))
+    line = [shown[0], [(dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days for a, b in zip(shown, shown[1:])], [days[d] for d in shown]]
+    PRICES.write_text(json.dumps({"funds": funds, "dsex": line if DSE_DATA == "full" else None}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return log
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=6)).date()  # Dhaka time
@@ -338,7 +348,13 @@ def main():
         days = json.loads(market.FILE.read_text(encoding="utf-8"))
         saved, notes = collect(today)
         log += notes
+        try:
+            log += nav.refresh(today)
+            log += returns.settle(nav.load(), days, nav.notice)
+        except Exception as exc:  # unit prices must never stop the fund reports
+            log.append(f"unit prices: {exc}")
     data = write_site(saved, days, today)
+    log += write_prices(days, today)
     if DSE_DATA != "full":
         live.OUT.unlink(missing_ok=True)
     elif not offline:

@@ -1,0 +1,540 @@
+{
+ "about": "Dividends per unit in taka, with the day the unit price fell for them and the document that proves the amount. Managers that publish their own running figure with dividends (VIPB, EDGE, Ekush) are not listed. Any sharp fall after the day in \"checked\" that is not explained here holds back the returns that cover it.",
+ "checked": "2026-12-30",
+ "funds": {
+  "BCB ICL Growth Fund": {
+   "dividends": [
+    {
+     "on": "2019-07-04",
+     "amount": 0.03,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/bcb-icl-growth-fund.php"
+    },
+    {
+     "on": "2021-07-19",
+     "amount": 0.8,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/BCB%20ICL%20Growth%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202021.pdf"
+    },
+    {
+     "on": "2022-07-28",
+     "amount": 0.65,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/BCB%20ICL%20Growth%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202022.pdf"
+    },
+    {
+     "on": "2025-07-31",
+     "amount": 1.1,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/BCB%20ICL%20Growth%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202025.pdf"
+    },
+    {
+     "on": "2026-07-30",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/BCB%20ICL%20Growth%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202026.pdf"
+    }
+   ]
+  },
+  "CWT Community Bank Shariah Fund": {
+   "dividends": [
+    {
+     "on": "2025-08-17",
+     "amount": 0.34,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2026/09/CWTCBSF-Audited-FS-as-of-June-30-2026.pdf"
+    }
+   ]
+  },
+  "CWT Emerging Bangladesh First Growth Fund": {
+   "dividends": [
+    {
+     "on": "2021-02-07",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2021/02/CWTEBFGF-Audited-HY-2020-2021.pdf"
+    },
+    {
+     "on": "2021-09-07",
+     "amount": 1.95,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2022/08/CWT-Emerging-Bangladesh-first-growth-fund-June-30-2022.pdf"
+    },
+    {
+     "on": "2022-08-07",
+     "amount": 2.2,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2023/08/CWTEBFGF-Audited-Financial-Statement-June-30-2023.pdf"
+    },
+    {
+     "on": "2023-08-14",
+     "amount": 0.7,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2024/12/CWTEBFGF-Revised-FS-as-of-June-30-2024.pdf"
+    },
+    {
+     "on": "2025-08-17",
+     "amount": 1.275,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2026/09/CWTEBFGF-Audited-FS-as-of-June-30-2026.pdf"
+    }
+   ]
+  },
+  "CWT Sadharan Bima Growth Fund": {
+   "dividends": [
+    {
+     "on": "2021-01-31",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2022/02/CWT-Sadharan-Bima-Growth-Fund-Audited-Financial-Statement-December-31-2021-1-2.pdf"
+    },
+    {
+     "on": "2022-02-06",
+     "amount": 1.7,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2023/02/CWTSBGF-Audited-Financial-Report-FY2022-February-16-2023_compressed.pdf"
+    },
+    {
+     "on": "2023-02-19",
+     "amount": 0.45,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2024/02/CWTSBGF-Audited-FS-December-31-2023-New.pdf"
+    },
+    {
+     "on": "2024-02-18",
+     "amount": 0.4,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/wp-content/uploads/2025/03/CWTSBGF-Audited-FS-as-of-December-31-2024.pdf"
+    },
+    {
+     "on": "2026-01-29",
+     "amount": 1.4,
+     "exact": true,
+     "proof": "https://www.cwtamc.com/cwt-sadharan-bima-growth-fund-cwtsbgf/"
+    }
+   ]
+  },
+  "Esquire ICL Apparel Fund": {
+   "dividends": [
+    {
+     "on": "2021-07-19",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/Esquire%20ICL%20Apparel%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202021.pdf"
+    },
+    {
+     "on": "2022-07-28",
+     "amount": 0.85,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/Esquire%20ICL%20Apparel%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202022.pdf"
+    },
+    {
+     "on": "2023-07-20",
+     "amount": 0.3,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/Esquire%20ICL%20Apparel%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202023.pdf"
+    },
+    {
+     "on": "2025-07-31",
+     "amount": 1.4,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/Esquire%20ICL%20Apparel%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202025.pdf"
+    },
+    {
+     "on": "2026-07-30",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/Esquire%20ICL%20Apparel%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202026.pdf"
+    }
+   ]
+  },
+  "ICL Balanced Fund": {
+   "dividends": [
+    {
+     "on": "2017-08-10",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund%20-%20Audited%20Financial%20Statement%20for%20the%20year%20ended%20in%20June%2030%2C%202017.pdf"
+    },
+    {
+     "on": "2018-07-05",
+     "amount": 0.8,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund-Audited%20financial%20statements%20of%20ICL%20Balanced%20Fund%20for%20the%20year%20ended%20on%20June%2030%2C%202019.pdf"
+    },
+    {
+     "on": "2019-07-04",
+     "amount": 0.185,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202020.pdf"
+    },
+    {
+     "on": "2021-07-19",
+     "amount": 1.2,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202022.pdf"
+    },
+    {
+     "on": "2022-07-28",
+     "amount": 0.85,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund%20-%20Dividend%20Compliance%20Report%202022.pdf"
+    },
+    {
+     "on": "2025-07-31",
+     "amount": 1.1,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202026.pdf"
+    },
+    {
+     "on": "2026-08-02",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.impresscapital.com/docs/ICL%20Balanced%20Fund%20-%20Audited%20Financial%20Statements%20for%20the%20year%20ended%20on%20June%2030%2C%202026.pdf"
+    }
+   ]
+  },
+  "IDLC Asset Management Shariah Fund": {
+   "dividends": [
+    {
+     "on": "2021-07-15",
+     "amount": 1.4,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/Dividend%20Memo_IAMSF_30%20June%202021.pdf"
+    },
+    {
+     "on": "2022-07-17",
+     "amount": 0.9,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/Dividend%20Memo_IAMSF_30%20June%202022.pdf"
+    },
+    {
+     "on": "2026-01-22",
+     "amount": 0.35,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Asset%20Management%20Shariah%20Fund%20Dividend%20Memo%2031%20Dec%202025.pdf"
+    },
+    {
+     "on": "2026-07-19",
+     "amount": 0.15,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Asset%20Management%20Shariah%20Fund%20Dividend%20Memo%2030%20June%202026.pdf"
+    }
+   ]
+  },
+  "IDLC Balanced Fund": {
+   "dividends": [
+    {
+     "on": "2018-07-22",
+     "amount": 0.25,
+     "exact": true,
+     "proof": "https://backend-idlc.bs23.net/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202018.pdf"
+    },
+    {
+     "on": "2019-07-18",
+     "amount": 0.7,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202019.pdf"
+    },
+    {
+     "on": "2021-07-15",
+     "amount": 1.5,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202021.pdf"
+    },
+    {
+     "on": "2022-07-17",
+     "amount": 1.85,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202022.pdf"
+    },
+    {
+     "on": "2023-07-16",
+     "amount": 0.7,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202023.pdf"
+    },
+    {
+     "on": "2025-07-17",
+     "amount": 0.45,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202025.pdf"
+    },
+    {
+     "on": "2026-07-19",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Balanced%20Fund%20Dividend%20Memo%2030%20June%202026.pdf"
+    }
+   ]
+  },
+  "IDLC Growth Fund": {
+   "dividends": [
+    {
+     "on": "2019-07-18",
+     "amount": 0.7,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Growth%20Fund%20Dividend%20Memo%2030%20June%202019.pdf"
+    },
+    {
+     "on": "2021-07-15",
+     "amount": 1.5,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Growth%20Fund%20Dividend%20Memo%2030%20June%202021.pdf"
+    },
+    {
+     "on": "2022-07-14",
+     "amount": 1.3,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Growth%20Fund%20Dividend%20Memo%2030%20June%202022.pdf"
+    },
+    {
+     "on": "2023-07-18",
+     "amount": 0.7,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Growth%20Fund%20Dividend%20Memo%2030%20June%202023.pdf"
+    },
+    {
+     "on": "2025-07-17",
+     "amount": 0.575,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Growth%20Fund%20Dividend%20Memo%2030%20June%202025.pdf"
+    },
+    {
+     "on": "2026-07-19",
+     "amount": 0.4,
+     "exact": true,
+     "proof": "https://web.idlcamc.com/api/media/file/IDLC%20Growth%20Fund%20Dividend%20Memo%2030%20June%202026.pdf"
+    }
+   ]
+  },
+  "Investit Growth Fund": {
+   "dividends": [
+    {
+     "on": "2026-07-15",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://www.investitaml.com/funds"
+    }
+   ]
+  },
+  "LB Gratuity Opportunities Fund": {
+   "dividends": [
+    {
+     "on": "2021-08-12",
+     "amount": 0.8,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LBGOF-Dividend-Distribution-Compliance-Report-30-June-2021.pdf"
+    },
+    {
+     "on": "2022-07-28",
+     "amount": 2.0,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LBGOF-Dividend-Distribution-Compliance-Report-2022.pdf"
+    },
+    {
+     "on": "2023-08-03",
+     "amount": 0.6,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/09/LBGOF-Dividend-Distribution-Compliance-Report-2023.pdf"
+    },
+    {
+     "on": "2025-07-31",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2025/08/LBGOF-Dividend-Distribution-Compliance-Report-2025.pdf"
+    },
+    {
+     "on": "2026-07-28",
+     "amount": 0.2,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2026/08/LBGOF-Dividend-Distribution-Compliance-Report-2026.pdf"
+    }
+   ]
+  },
+  "LB Gratuity Wealth Builder Fund": {
+   "dividends": [
+    {
+     "on": "2022-07-28",
+     "amount": 0.6,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LBWBF-Dividend-Distribution-Compliance-Report-2022.pdf"
+    },
+    {
+     "on": "2023-08-03",
+     "amount": 0.6,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/09/LBWBF-Dividend-Distribution-Compliance-Report-2023.pdf"
+    }
+   ]
+  },
+  "LankaBangla 1st Balanced Unit Fund": {
+   "dividends": [
+    {
+     "on": "2021-02-04",
+     "amount": 1.5,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2021/03/LB1stBUF-Dividend-Distribution-Compliance-Report.pdf"
+    },
+    {
+     "on": "2022-01-13",
+     "amount": 1.6,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LB1stBUF-Dividend-Distribution-Compliance-Report-2021.pdf"
+    },
+    {
+     "on": "2023-01-26",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LB1stBUF-Dividend-Distribution-Compliance-Report-2022-updated.pdf"
+    },
+    {
+     "on": "2024-02-01",
+     "amount": 0.3,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2024/03/LB1stBUF-Dividend-Distribution-Compliance-Report-As-on-December-31-202.pdf"
+    },
+    {
+     "on": "2025-01-30",
+     "amount": 0.3,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2025/03/LB1stBUF-Dividend-Distribution-Compliance-Report-As-on-December-31-2024.pdf"
+    },
+    {
+     "on": "2026-02-09",
+     "amount": 0.8,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2026/03/LB1stBUF-Dividend-Distribution-Compliance-Report-As-on-December-31-202.pdf"
+    }
+   ],
+   "join": "2020-12-31"
+  },
+  "LankaBangla Al-Arafah Shariah Unit Fund": {
+   "dividends": [
+    {
+     "on": "2021-07-19",
+     "amount": 0.6,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2022/02/LBASUF-Dividend-Distribution-Compliance-Report-Interim-30-June-2021.pdf"
+    },
+    {
+     "on": "2022-01-20",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LBASUF-Dividend-Distribution-Compliance-Report-Final-2021.pdf"
+    },
+    {
+     "on": "2023-01-26",
+     "amount": 0.4,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2023/03/LBASUF-Dividend-Distribution-Compliance-Report-Final-2022-updated.pdf"
+    },
+    {
+     "on": "2024-02-01",
+     "amount": 0.3,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2024/03/LBAASUF-Dividend-Distribution-Compliance-Report-As-on-December-31-2023.pdf"
+    },
+    {
+     "on": "2026-02-05",
+     "amount": 0.25,
+     "exact": true,
+     "proof": "https://lbamcl.com/wp-content/uploads/2026/03/LBASUF-Dividend-Distribution-Compliance-Report-As-on-December-31-2025.pdf"
+    }
+   ],
+   "join": "2020-12-31"
+  },
+  "Shanta Amanah Shariah Fund": {
+   "dividends": [
+    {
+     "on": "2020-01-02",
+     "amount": 0.13,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-amanah-shariah-fund"
+    },
+    {
+     "on": "2021-01-03",
+     "amount": 1.2,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-amanah-shariah-fund"
+    },
+    {
+     "on": "2022-01-06",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-amanah-shariah-fund"
+    },
+    {
+     "on": "2023-01-05",
+     "amount": 0.6,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-amanah-shariah-fund"
+    },
+    {
+     "on": "2024-01-04",
+     "amount": 0.45,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-amanah-shariah-fund"
+    }
+   ]
+  },
+  "Shanta First Income Unit Fund": {
+   "dividends": [
+    {
+     "on": "2018-07-19",
+     "amount": 0.5,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-first-income-unit-fund"
+    },
+    {
+     "on": "2019-07-04",
+     "amount": 0.8,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-first-income-unit-fund"
+    },
+    {
+     "on": "2021-07-15",
+     "amount": 2.05,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-first-income-unit-fund"
+    },
+    {
+     "on": "2022-07-07",
+     "amount": 1.0,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-first-income-unit-fund"
+    },
+    {
+     "on": "2023-07-06",
+     "amount": 0.6,
+     "exact": true,
+     "proof": "https://www.shanta-aml.com/our-funds/shanta-first-income-unit-fund"
+    }
+   ]
+  },
+  "UCB Taqwa Growth Fund": {
+   "dividends": [
+    {
+     "on": "2023-04-13",
+     "amount": 0.25,
+     "exact": true,
+     "proof": "https://admin.ucbasset.com/uploads/UCB_Taqwa_Growth_Fund_Dividend_Declaration_For_April_2023_8deba48782.jpg"
+    },
+    {
+     "on": "2025-07-21",
+     "amount": 0.7,
+     "exact": true,
+     "proof": "https://admin.ucbasset.com/uploads/Whats_App_Image_2025_07_21_at_4_53_58_PM_1_e3d4d3eaa8.jpeg"
+    }
+   ]
+  },
+  "ICL INCTL Shariah Fund": {
+   "dividends": [],
+   "note": "The manager does not publish a unit price for this fund on its website."
+  },
+  "SAML Income Unit Fund": {
+   "dividends": [],
+   "note": "The manager publishes only its latest unit price, so this site has been building up the history since 29 December 2026. Returns will appear as it grows."
+  }
+ }
+}

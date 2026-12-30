@@ -10,6 +10,8 @@ try {
   main.innerHTML = '<p class="loading">The fund data could not be loaded. Please check your connection and refresh the page.</p>';
   return;
 }
+// Unit prices and returns. The site works without them if this file cannot be loaded.
+const U = await fetch('nav.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null) || { funds: {} };
 
 /* ---------- formatting ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -171,10 +173,10 @@ function growthRows() {
 function fundTable() {
   const rows = FUNDS.map(f => {
     const port = portfolio(f, L) || 1, c = costOf(f, L) || 1, share = k => valueOf(f, L, k) / port;
-    return { f, name: f, port, grew: costOf(f, 0) ? c / costOf(f, 0) - 1 : 0, eq: share('Equity'), debt: share('Govt Securities') + share('Corporate Bond') + share('Term Deposit'), cash: share('Cash'), gain: valueOf(f, L) / c - 1, now: V ? fundNow(f) : 0, day: V ? fundDay(f) / fundNow(f) : 0 };
-  }).sort((a, b) => (S.sort === 'name' ? a.f.localeCompare(b.f) : a[S.sort] - b[S.sort]) * S.dir);
-  return table([['Fund', 0, 'name'], [`Reported ${QL[L]} (mn)`, 1, 'port'], ...(V ? [['Est. now (mn)', 1, 'now'], ['Today', 1, 'day']] : []), [`Invested ${QL[0]}→${QL[L]}`, 1, 'grew'], ['Equity share', 1, 'eq'], ['Bonds &amp; deposits', 1, 'debt'], ['Cash share', 1, 'cash'], ['Gain over cost', 1, 'gain'], [`Mix at ${QL[L]}`]],
-    rows.map(r => ({ go: 'fund:' + r.f, c: [named(r.f), fmt(r.port, 0), ...(V ? [`<b>${fmt(r.now, 0)}</b>`, `<span class="${tone(r.day)}">${spct(r.day, 2)}</span>`] : []), `<span class="${tone(r.grew)}">${spct(r.grew)}</span>`, pct(r.eq, 0), pct(r.debt, 0), pct(r.cash, 0), `<span class="${tone(r.gain)}">${spct(r.gain)}</span>`, mix(r.f, L, true)] })));
+    return { f, name: f, port, grew: costOf(f, 0) ? c / costOf(f, 0) - 1 : 0, eq: share('Equity'), debt: share('Govt Securities') + share('Corporate Bond') + share('Term Deposit'), cash: share('Cash'), gain: valueOf(f, L) / c - 1, now: V ? fundNow(f) : 0, day: V ? fundDay(f) / fundNow(f) : 0, nav: navOf(f).price ? navOf(f).price[1] : 0, year: gained(f, '1y') };
+  }).sort((a, b) => (S.sort === 'name' ? a.f.localeCompare(b.f) * S.dir : a[S.sort] == null || b[S.sort] == null ? (a[S.sort] == null) - (b[S.sort] == null) : (a[S.sort] - b[S.sort]) * S.dir));
+  return table([['Fund', 0, 'name'], ['Unit price', 1, 'nav'], ['1-year return', 1, 'year'], [`Reported ${QL[L]} (mn)`, 1, 'port'], ...(V ? [['Est. now (mn)', 1, 'now'], ['Today', 1, 'day']] : []), [`Invested ${QL[0]}→${QL[L]}`, 1, 'grew'], ['Equity share', 1, 'eq'], ['Bonds &amp; deposits', 1, 'debt'], ['Cash share', 1, 'cash'], ['Gain over cost', 1, 'gain'], [`Mix at ${QL[L]}`]],
+    rows.map(r => ({ go: 'fund:' + r.f, c: [named(r.f), r.nav ? '৳' + fmt(r.nav, 2) : '–', r.year == null ? '–' : `<span class="${tone(r.year)}">${sign(r.year)}%</span>`, fmt(r.port, 0), ...(V ? [`<b>${fmt(r.now, 0)}</b>`, `<span class="${tone(r.day)}">${spct(r.day, 2)}</span>`] : []), `<span class="${tone(r.grew)}">${spct(r.grew)}</span>`, pct(r.eq, 0), pct(r.debt, 0), pct(r.cash, 0), `<span class="${tone(r.gain)}">${spct(r.gain)}</span>`, mix(r.f, L, true)] })));
 }
 function strip() {
   if (!V) { $('#strip').innerHTML = `<span>Fund figures as at ${Q[L].date}</span>`; return; }
@@ -213,12 +215,46 @@ function overview() {
     <p class="note"><b>In short:</b> ${biggest()} A taller column means more was invested, prices rose, or both.</p></div>
   <div class="panel"><h2>Funds that put more to work, and less</h2><p class="sub">How the amount invested, at cost, changed between ${QL[0]} and ${QL[L]}. Each row opens that fund.</p>${growthRows()}
     <p class="note"><b>What it tells you:</b> growth here means the manager spent more on investments, whether that came from new unit holders or idle cash. A fall means investments were sold or matured and not replaced.</p></div></div>
-  <div class="panel"><h2>All ${N} funds side by side</h2><p class="sub">Press a heading to sort or a fund to open it. “Gain over cost” sets market value at ${QL[L]} against the purchase cost.${V ? ' “Est. now” values the reported holdings at the latest DSE price.' : ''}</p>${legend()}${fundTable()}</div>`;
+  <div class="panel"><h2>All ${N} funds side by side</h2><p class="sub">Press a heading to sort or a fund to open it. “1-year return” is what an investor earned over the last year, with dividends. “Gain over cost” sets market value at ${QL[L]} against the purchase cost.${V ? ' “Est. now” values the reported holdings at the latest DSE price.' : ''}</p>${legend()}${fundTable()}</div>`;
 }
 function biggest() {
   const names = { Equity: 'shares (equity)', 'Govt Securities': 'government bonds and bills', 'Corporate Bond': 'company bonds', 'Term Deposit': 'bank deposits', 'Mutual Fund': 'units of other funds', 'Preference Share': 'preference shares' };
   const [a, b] = ASSETS.map(c => [c, every(L, c)]).sort((x, y) => y[1] - x[1]).map(x => names[x[0]]);
   return `${a} are the largest holding, followed by ${b}.`;
+}
+
+/* ---------- unit prices and returns ---------- */
+const navOf = f => U.funds[f] || { status: 'none' };
+const gained = (f, k) => { const r = navOf(f).returns; return r && r[k] ? r[k][0] : null; };
+const longDay = d => `${+d.slice(8)} ${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const SPANS = [['1m', '1 month'], ['3m', '3 months'], ['6m', '6 months'], ['ytd', 'This year'], ['1y', '1 year'], ['3y', '3 years'], ['5y', '5 years'], ['all', '']];
+function unitPrice(f) {
+  const n = navOf(f), wrap = (sub, body) => `<div class="panel"><h2>Unit price and returns</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${body}</div>`;
+  if (n.status === 'none') return wrap('', `<p class="empty">${esc(n.note || 'The manager does not publish a unit price for this fund on its website.')}</p>`);
+  const [d, p] = n.price, b = n.before, r = n.returns || {}, spans = SPANS.filter(([k]) => r[k]);
+  const price = `<div class="now-line"><b>৳${fmt(p, 2)}<small>a unit</small></b><span>net asset value on ${longDay(d)}</span>${b ? `<span><b class="${tone(p - b[1])}">${spct(p / b[1] - 1, 2)}</b> since ${dayLabel(b[0])}</span>` : ''}</div>`;
+  const years = k => (Date.parse(d) - Date.parse(r[k][2])) / 31557600000, yearly = k => (years(k) > 1.5 ? `<small>${sign((Math.pow(1 + r[k][0] / 100, 1 / years(k)) - 1) * 100)}% a year</small>` : '');
+  const rows = spans.map(([k, l]) => ({ c: [l || `Since ${MON[+r[k][2].slice(5, 7) - 1]} ${r[k][2].slice(0, 4)}`, `<b class="${tone(r[k][0])}">${sign(r[k][0])}%</b>${yearly(k)}`, r[k][1] == null ? '–' : `<span class="${tone(r[k][1])}">${sign(r[k][1])}%</span>`, r[k][1] == null ? '–' : `${sign(r[k][0] - r[k][1])}`] }));
+  const paid = (n.dividends || []).slice(0, 6);
+  const body = spans.length ? `<div class="two" style="margin-top:18px"><div>${table([['Period'], ['This fund', 1], ['DSEX', 1], ['Difference', 1]], rows, 'returns')}</div>
+    <div><p class="key"><span><i class="dot" style="background:var(--equity)"></i>This fund, with dividends</span><span><i class="dot" style="background:var(--axis)"></i>DSEX</span></p><div class="chart" id="growth"></div><p class="cap">What 100 taka put in on ${longDay(n.line[0])} became.</p></div></div>
+    ${paid.length ? `<p class="sub" style="margin:14px 0 0"><b>Dividends per unit:</b> ${paid.map(([k, a]) => `৳${fmt(a, a * 100 % 1 > 0.01 && a * 100 % 1 < 0.99 ? 3 : 2)} (${MON[+k.slice(5, 7) - 1]} ${k.slice(0, 4)})`).join(', ')}${n.dividends.length > 6 ? `, and ${n.dividends.length - 6} earlier` : ''}.</p>` : ''}` : '';
+  const why = n.held ? `<p class="note">Returns that reach back before ${longDay(n.held)} are held back: the price fell that day and the reason has not been confirmed yet.</p>` : '';
+  return wrap(spans.length ? 'Returns count every dividend as if it had been put back into the fund. The DSEX leaves dividends out, so the comparison slightly favours the fund. The difference is in percentage points. Fees to buy or sell units and tax are not included.' : '', price + body + (n.note ? `<p class="note">${esc(n.note)}</p>` : '') + why);
+}
+function drawGrowth() {
+  const host = $('#growth'), n = navOf(S.fund);
+  if (!host || !n.line) return;
+  const [start, steps, vals] = n.line, t0 = Date.parse(start), days = [t0], X2 = U.dsex;
+  steps.forEach(k => days.push(days[days.length - 1] + k * 864e5));
+  const span = days[days.length - 1] - t0 || 1;
+  let m = [];
+  if (X2) { const at = [Date.parse(X2[0])]; X2[1].forEach(k => at.push(at[at.length - 1] + k * 864e5)); let i = 0; const on = ms => { while (i < at.length - 1 && at[i + 1] <= ms) i++; return at[i] <= ms && ms - at[i] < 21 * 864e5 ? X2[2][i] : null; }; m = days.map(on); if (m[0]) { const k = m[0]; m = m.map(v => (v ? v / k * 100 : null)); } else m = []; }
+  const all = vals.concat(m.filter(Boolean)), top = Math.max(...all) - Math.min(...all), step = [5, 10, 20, 50, 100, 200].find(k => top / k <= 6) || 200;
+  const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(days[days.length - 1]).getUTCFullYear(), labels = [];
+  for (let y = y0 + 1; y <= y1; y++) if ((y1 - y) % Math.ceil((y1 - y0) / 6 || 1) === 0) labels.push({ t: (Date.UTC(y, 0, 1) - t0) / span, text: y });
+  linePlot(host, days.map((ms, i) => { const d = new Date(ms).toISOString().slice(0, 10); return { t: (ms - t0) / span, v: vals[i], tip: `${longDay(d)}\nThis fund: ${fmt(vals[i], 1)}${m[i] ? `\nDSEX: ${fmt(m[i], 1)}` : ''}` }; }),
+    { h: 260, color: 'var(--equity)', ticks: true, step, second: m.map((v, i) => ({ t: (days[i] - t0) / span, v })).filter(p => p.v), labels, aria: `Growth of 100 taka in ${S.fund} from ${longDay(start)}, now ${fmt(vals[vals.length - 1], 0)}${m.length ? `, against ${fmt(m[m.length - 1], 0)} for the DSEX` : ''}. Use the arrow keys to read each point.` });
 }
 
 /* ---------- funds ---------- */
@@ -241,6 +277,7 @@ function funds() {
   return `<div class="controls"><label>Fund <select data-pick="fund">${FUNDS.map(x => `<option${x === f ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>${periodSeg('period', S.period, 'Period')}</div>
   <div class="title">${mark(f, 1)}<div><h1>${esc(f)}</h1><p>${typeName(INFO[f].type)} fund, managed by ${esc(MANAGERS[INFO[f].manager] || INFO[f].manager)}</p></div></div>
   <div class="stats${V ? ' five' : ''}">${V ? stat(fmt(now, 0) + ' mn', `estimated value now, <span class="${tone(day)}">${sign(day / (now - day || 1) * 100, 2)}%</span> today`) : ''}${stat(fmt(port, 0) + ' mn', `total portfolio reported at ${QL[L]}, including cash${INFO[f].owed[L] ? ' and receivables' : ''}`)}${stat(spct(grew), `change in money invested, ${FULL}`, tone(grew))}${stat(held.length, `investments held at ${QL[L]}`)}${stat(pct(INFO[f].cash[L] / (port || 1), 0), 'of the portfolio in cash')}</div>
+  ${unitPrice(f)}
   <div class="panel"><h2>Asset mix by quarter</h2><p class="sub">Each asset type as a share of the whole fund, cash included, at market value.</p>${legend()}${Q.map((_, q) => `<div class="mixrow"><span>${QL[q]}</span>${mix(f, q)}</div>`).join('')}</div>
   <div class="panel"><h2>Changes in holdings, ${PL[S.period]}</h2><p class="sub">A holding counts as bought or sold when its number of units goes up or down. The figures beside it are purchase cost in million BDT, which does not always follow the units. If a report leaves out units, cost decides instead, ignoring moves below ${SMALL} mn. Bonus and rights issues raise the unit count without any purchase.</p>
     <div class="four">${moved(f, a, b, 'New', 'Newly added')}${moved(f, a, b, 'Increased', 'Increased')}${moved(f, a, b, 'Decreased', 'Reduced')}${moved(f, a, b, 'Exited', 'Sold out')}</div></div>
@@ -377,15 +414,16 @@ function gist(fl, one) {
 // One line chart for both the index's year and its day: crosshair, tooltip and arrow keys.
 function linePlot(host, pts, o) { // pts: [{t: 0..1, v, tip}], o: {h, color, ticks, marks, bands, labels, base}
   if (!host || pts.length < 2) return;
-  const W = Math.max(260, host.clientWidth), H = o.h, l = o.ticks ? 46 : 0, r = o.ticks ? 12 : 6, t = o.bands ? 26 : 12, b = 24, vs = pts.map(p => p.v).concat(o.base || []);
+  const W = Math.max(260, host.clientWidth), H = o.h, l = o.ticks ? 46 : 0, r = o.ticks ? 12 : 6, t = o.bands ? 26 : 12, b = 24, vs = pts.map(p => p.v).concat(o.base || [], (o.second || []).map(p => p.v)), gap = o.step || 200;
   let lo = Math.min(...vs), hi = Math.max(...vs);
-  if (o.ticks) { lo = Math.floor((lo - 30) / 200) * 200; hi = Math.ceil((hi + 30) / 200) * 200; } else { const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad; }
+  if (o.ticks) { lo = Math.floor((lo - gap * 0.15) / gap) * gap; hi = Math.ceil((hi + gap * 0.15) / gap) * gap; } else { const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad; }
   const x = p => l + (W - l - r) * p, y = v => t + (H - t - b) * (1 - (v - lo) / (hi - lo)), base = H - b, id = 'g' + host.id;
   let s = `<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${o.color}" stop-opacity=".10"/><stop offset="1" stop-color="${o.color}" stop-opacity=".10"/></linearGradient></defs>`;
   (o.bands || []).forEach((k, i) => { s += `${i ? `<line x1="${x(k.from)}" x2="${x(k.from)}" y1="${t}" y2="${base}" stroke="var(--grid)"/>` : ''}<text x="${x((k.from + k.to) / 2)}" y="12" text-anchor="middle" style="font-weight:600">${k.label}</text>`; });
-  if (o.ticks) for (let v = lo; v <= hi; v += 200) s += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`;
+  if (o.ticks) for (let v = lo; v <= hi; v += gap) s += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v, 0)}</text>`;
   (o.labels || []).forEach(k => { s += `<text x="${x(k.t)}" y="${H - 6}" text-anchor="${k.anchor || 'middle'}">${k.text}</text>`; });
   if (o.base) s += `<line x1="${l}" x2="${W - r}" y1="${y(o.base)}" y2="${y(o.base)}" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  if (o.second && o.second.length > 1) s += `<path d="${o.second.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)} ${y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="var(--axis)" stroke-width="2" stroke-linejoin="round"/>`;
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)} ${y(p.v).toFixed(1)}`).join(''), end = pts[pts.length - 1];
   s += `<path d="${line}L${x(end.t)} ${base}L${x(pts[0].t)} ${base}Z" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${o.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   (o.marks || []).forEach(m => { s += `<circle cx="${x(m.t)}" cy="${y(m.v)}" r="8.5" fill="none" stroke="${o.color}" stroke-width="2"/><circle cx="${x(m.t)}" cy="${y(m.v)}" r="4" fill="${o.color}"/>`; });
@@ -471,8 +509,8 @@ function learn() {
     <dl><dt>Open-end and closed-end</dt><dd>With an <b>open-end</b> fund you deal with the manager, who issues and redeems units at a price based on net asset value. A <b>closed-end</b> fund issues its units once; after that they change hands on the exchange, often above or below net asset value.</dd></dl></div>
   <div class="panel"><h3>Types of assets</h3><dl>${asset('Equity', 'Equity', 'Shares of companies. The fund owns a small part of each one. These usually move the most in price.')}${asset('Govt Securities', 'Government securities', 'Treasury bonds, treasury bills and government sukuk. The government borrows from the fund and pays it back with a return.')}${asset('Corporate Bond', 'Corporate bonds', 'The same idea, with a company or bank as the borrower.')}${asset('Term Deposit', 'Term deposits', 'Money placed with a bank for a fixed period.')}${asset('Mutual Fund', 'Mutual funds', 'Some funds hold units of other funds.')}${asset('Preference Share', 'Preference shares', 'Shares that pay a set dividend before ordinary shareholders are paid.')}${asset('Cash', 'Cash', 'Money at the bank, ready to invest or to pay investors who leave.')}${asset(OWED, 'Receivables', 'Money owed to the fund, such as dividends or the proceeds of a sale not yet received, and advances it has paid. Shown for the managers whose reports count it in the fund’s total.')}</dl></div>
   <div class="panel"><h3>About this site</h3><p>Bangladesh Fund Monitor follows where ${N} Bangladeshi mutual funds put their money, and how that changes from one quarter to the next. It is built for everyday investors and students.</p><p>It runs by itself. A scheduled job checks each fund manager’s website for new reports, reads them, checks every total and rebuilds these pages.${V ? ' Share prices and the DSEX are refreshed through each trading day, usually with a delay of some minutes.' : ''}</p><p>Use it to learn and to look things up, not as advice on what to buy.</p></div>
-  <div class="panel"><h3>Where the numbers come from</h3><dl><dt>Fund holdings</dt><dd>Quarterly portfolio statements published by the managers of these ${N} funds, as at ${Q.map(q => q.date).join(', ')}. Every fund’s page links to its original reports.</dd><dt>Amounts</dt><dd>Million BDT (mn). Activity is the difference in cost between two reports. Moves smaller than ${SMALL} mn are ignored where only cost is available.</dd><dt>Term deposits</dt><dd>Shown the way each fund’s own report counts them in its total: some managers use the amount deposited, others add the interest.</dd><dt>Market index, closing prices and sectors</dt><dd>The Dhaka Stock Exchange’s own market archive and sector lists. The index here runs to ${X.latest}.</dd>${V ? `<dt>“Estimated now” figures</dt><dd>Reported holdings at the latest DSE price. Bonds, deposits, unlisted funds, cash and receivables stay at their reported value. Trades, bonus shares and dividends since the report are not known, so treat it as a guide.</dd>` : ''}</dl></div>
-  <div class="panel"><h3>What is not covered</h3><p>Net asset values per unit, returns and charges are not collected, and no report reveals when a trade took place.</p><p>Choosing a fund needs that information too, so read the manager’s own documents before deciding.</p></div>
+  <div class="panel"><h3>Where the numbers come from</h3><dl><dt>Fund holdings</dt><dd>Quarterly portfolio statements published by the managers of these ${N} funds, as at ${Q.map(q => q.date).join(', ')}. Every fund’s page links to its original reports.</dd><dt>Amounts</dt><dd>Million BDT (mn). Activity is the difference in cost between two reports. Moves smaller than ${SMALL} mn are ignored where only cost is available.</dd><dt>Unit prices and returns</dt><dd>Net asset value per unit as each manager publishes it. Returns count dividends as reinvested on the day the price fell for them. They come from the manager’s own running figure where there is one, and otherwise from its dividend notices and accounts. If a price falls sharply and no known dividend explains it, the returns that cover that day are held back. Past returns say nothing certain about future ones.</dd><dt>Term deposits</dt><dd>Shown the way each fund’s own report counts them in its total: some managers use the amount deposited, others add the interest.</dd><dt>Market index, closing prices and sectors</dt><dd>The Dhaka Stock Exchange’s own market archive and sector lists. The index here runs to ${X.latest}.</dd>${V ? `<dt>“Estimated now” figures</dt><dd>Reported holdings at the latest DSE price. Bonds, deposits, unlisted funds, cash and receivables stay at their reported value. Trades, bonus shares and dividends since the report are not known, so treat it as a guide.</dd>` : ''}</dl></div>
+  <div class="panel"><h3>What is not covered</h3><p>Fees and charges are not collected, and no report reveals when a trade took place.</p><p>Choosing a fund needs that information too, so read the manager’s own documents before deciding.</p></div>
   <div class="panel full"><h3>Report check</h3><p>What the last update found for each fund. “Read” means the report was found and read, its rows and the whole fund added up to the totals printed in it, and each share’s value agreed with the official DSE closing price that day. Exceptions are noted on the fund’s page. ICL’s funds round their units, so theirs are checked against the totals only. A report waits here until every check can be made.</p>${table([['Fund'], ['Manager'], ...QL.map(q => [q])], D.funds.map(f => ({ c: [named(f.name), esc(f.manager), ...Q.map((_, q) => { const t = f.status[q] === 'read' ? '<span class="ok">Read</span>' : f.status[q] === 'check' ? '<span class="wait">Held for checking</span>' : '<span class="wait">Not found yet</span>'; return f.source[q] ? `<a href="${esc(f.source[q])}" target="_blank" rel="noopener">${t}</a>` : t; })] })))}</div></div>`;
 }
 
@@ -491,7 +529,7 @@ function show(next, keep) {
   if (keep) scrollTo({ top: y, behavior: 'instant' }); else { scrollTo({ top: 0, behavior: 'instant' }); }
   if (location.hash.slice(1) !== page) history.pushState(null, '', '#' + page);
 }
-const charts = () => { drawToday(); drawIndex(); };
+const charts = () => { drawToday(); drawIndex(); drawGrowth(); };
 let width = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; charts(); } });
 const refocus = sel => { const el = $(sel); if (el) el.focus({ preventScroll: true }); };

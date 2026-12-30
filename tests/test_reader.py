@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pipeline import build, cache, market
+from pipeline import build, cache, market, nav, returns
 from pipeline.build import dsex_block, problems_in, reorder, sister, unpriced, wrong_prices
 from pipeline import live
 from pipeline.clock import next_run, reports_due
@@ -291,6 +291,75 @@ class Live(unittest.TestCase):
     def test_changed_page_is_refused(self):
         with self.assertRaises(ValueError):
             read_home("<html>something else</html>")
+
+
+def daily(prices, start="2026-10-01"):
+    """{day: [price, None]} on consecutive days."""
+    first = dt.date.fromisoformat(start)
+    return {(first + dt.timedelta(days=i)).isoformat(): [p, None] for i, p in enumerate(prices)}
+
+
+class Returns(unittest.TestCase):
+    INDEX = {d: 5000.0 for d in daily([0] * 120, "2026-09-15")}
+
+    def test_a_dividend_is_part_of_the_return(self):
+        rows = daily([10, 12, 11, 11])  # 1 taka paid on the third day
+        value, paid, lost = returns.growth(rows, [{"on": "2026-10-03", "amount": 1.0, "exact": True}])
+        self.assertAlmostEqual(value["2026-10-04"], 120.0)
+        self.assertEqual((paid, lost), ([("2026-10-03", 1.0)], []))
+
+    def test_a_dividend_without_a_fall_in_price_is_not_believed(self):
+        _value, paid, lost = returns.growth(daily([10, 12, 12, 12]), [{"on": "2026-10-03", "amount": 2.0, "exact": True}])
+        self.assertEqual((paid, len(lost)), ([], 1))
+
+    def test_a_misprint_is_left_out(self):
+        self.assertEqual([v[0] for v in returns.clean(daily([15.1, 15.2, 17.8, 15.3, 15.2])).values()], [15.1, 15.2, 15.3, 15.2])
+        self.assertEqual(len(returns.clean(daily([15.1, 15.2, 12.8, 12.9, 12.8]))), 5)  # a fall that stays is real
+
+    def held(self, find, second=None):
+        prices = [10 + (i % 3) * 0.02 for i in range(40)] + [9.4 + (i % 3) * 0.02 for i in range(20)]
+        rows = daily(prices)
+        if second:
+            for i, day in enumerate(rows):
+                rows[day].append(second[0] if i < 40 else second[1])
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(returns, "DIVIDENDS", Path(folder) / "d.json"):
+            returns.DIVIDENDS.write_text(json.dumps({"checked": "2026-10-01", "funds": {}}), encoding="utf-8")
+            log = returns.settle({"UCB Taqwa Growth Fund": rows}, self.INDEX, find)
+            shown, _notes = returns.build({"UCB Taqwa Growth Fund": rows}, self.INDEX, dt.date(2026, 11, 29))
+        return log, shown["UCB Taqwa Growth Fund"]
+
+    def test_an_unexplained_fall_holds_the_returns_back(self):
+        log, shown = self.held(lambda *_: None)
+        self.assertEqual((log, shown["held"], shown["returns"]), ([], "2026-11-10", {}))
+        self.assertEqual(shown["price"][0], "2026-11-29")  # the price itself is still shown
+
+    def test_a_fall_is_explained_only_by_a_dividend_that_fits(self):
+        log, shown = self.held(lambda *_: (0.6, "a notice"))
+        self.assertTrue(log and "held" not in shown and shown["dividends"] == [["2026-11-10", 0.6]])
+        self.assertAlmostEqual(shown["returns"]["1m"][0], 0, delta=0.5)
+        self.assertTrue(self.held(lambda *_: None, second=[1.0, 1.6])[0])  # the manager's own sum of dividends rose by 0.60
+        self.assertFalse(self.held(lambda *_: None, second=[1.0, 2.6])[0])  # 1.60 does not fit a fall of 0.60
+
+    def test_dates_as_the_managers_write_them(self):
+        for text in ("2026-07-17", "17 Jul, 2026", "17-Jul-26", "17-July-26", "17/07/2026", "July 17, 2026"):
+            self.assertEqual(nav.day(text), "2026-07-17", text)
+
+    def test_every_listed_dividend_has_its_proof_and_its_fall_in_price(self):
+        book, prices = json.loads(returns.DIVIDENDS.read_text(encoding="utf-8")), nav.load()
+        for fund, listed in book["funds"].items():
+            if not listed["dividends"]:
+                continue
+            _series, paid, lost = returns.follow(fund, returns.clean(prices[fund]), listed)
+            self.assertEqual((len(paid), lost), (len(listed["dividends"]), []), fund)
+            self.assertTrue(all(d["proof"] for d in listed["dividends"]), fund)
+
+    def test_returns_match_what_the_managers_state(self):
+        """CWT and Shanta state the simple return since launch: (price + all dividends - 10) / 10."""
+        book, prices = json.loads(returns.DIVIDENDS.read_text(encoding="utf-8")), nav.load()
+        for fund, rows in prices.items():
+            stated = [r[2] for r in rows.values() if len(r) > 2]
+            if stated:
+                self.assertAlmostEqual(sum(d["amount"] for d in book["funds"][fund]["dividends"]), stated[-1], delta=0.011, msg=fund)
 
 
 class SavedData(unittest.TestCase):

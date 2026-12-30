@@ -4,3 +4,4 @@ __pycache__/
 site/live.json
 site/data.json
 .claude/
+site/nav.json

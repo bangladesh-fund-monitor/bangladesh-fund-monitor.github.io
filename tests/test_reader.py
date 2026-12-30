@@ -89,27 +89,30 @@ class ExchangeDown(unittest.TestCase):
             self.assertEqual(market.closes_on("2026-12-31"), prices)
 
     def test_old_figures_are_refused(self):
-        home = lambda d: {"moment": dt.datetime(*d, 15, 10)}
-        old, new = (2025, 11, 10), (2026, 12, 29)
-        page = {old: "Latest Share Price On Nov 10, 2025 at 3:10 PM", new: "Latest Share Price On Dec 29, 2026 at 3:10 PM"}
+        old, before, new = dt.datetime(2025, 11, 10, 15, 10), dt.datetime(2026, 12, 29, 15, 10), dt.datetime(2026, 12, 30, 10, 6)
 
-        def run(*answers):  # each answer: (day on the home page, day on the price page)
-            with mock.patch.object(live, "newest_known", return_value=dt.datetime(2026, 12, 29)), mock.patch.object(live.time, "sleep"), \
-                    mock.patch.object(live, "read_home", side_effect=lambda got: home(got[1][0])), mock.patch.object(live, "ThreadPoolExecutor") as pool:
-                def pair(_fetch, _paths):
-                    a = answers[min(run.n, len(answers) - 1)]
-                    run.n += 1
-                    return page[a[1]], (None, a)
-                pool.return_value.__enter__.return_value.map.side_effect = pair
-                run.n = 0
-                return live.read_both()
+        def run(prices, home, limit=5):  # what the servers answer, in turn; the last answer repeats
+            answers, asked = {live.PRICES: prices, live.HOME: home}, {live.PRICES: 0, live.HOME: 0}
 
-        self.assertEqual(run((old, old), (new, new))[0]["moment"].date(), dt.date(2026, 12, 29))
-        self.assertEqual(run.n, 2)
-        home_page, prices_page = run((old, old), (new, old), (old, new))  # today's two pages may come from different servers
-        self.assertEqual((home_page["moment"].date(), prices_page, run.n), (dt.date(2026, 12, 29), page[new], 3))
-        self.assertRaises(ValueError, run, (old, old))
-        self.assertRaises(ValueError, run, (new, old))
+            def fetch(path, floor, _end):
+                moment = answers[path][min(asked[path], len(answers[path]) - 1)]
+                asked[path] += 1
+                if moment is None:
+                    raise OSError("502")
+                return moment, (f"{path} {moment}" if moment >= floor else None)
+            clock = iter(range(10_000))
+            with mock.patch.object(live, "newest_known", return_value=before), mock.patch.object(live, "_fetch", side_effect=fetch), mock.patch.object(live.time, "sleep"), \
+                    mock.patch.object(live.time, "monotonic", side_effect=lambda: next(clock) / 10), mock.patch.object(live, "read_home", side_effect=lambda page: {"page": page}):
+                return (*live.read_both(limit), asked)
+
+        home, page, asked = run([old, None, new], [new])
+        self.assertEqual((home["moment"], home["page"], page), (new, f"{live.HOME} {new}", f"{live.PRICES} {new}"))
+        self.assertEqual(asked, {live.PRICES: 3, live.HOME: 1})  # a good page is not asked for twice
+        home, page, asked = run([before, before, new], [new])  # one server still has yesterday's prices
+        self.assertEqual((home["moment"], page), (new, f"{live.PRICES} {new}"))
+        self.assertRaises(ValueError, run, [old], [old])
+        self.assertRaises(ValueError, run, [old], [new])
+        self.assertRaises(ValueError, run, [None], [new])
 
     def test_yesterdays_close_stays_until_trading_begins(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(live, "OUT", Path(folder) / "live.json"):
@@ -228,7 +231,9 @@ class Clock(unittest.TestCase):
     def test_reports_are_looked_for_every_three_hours_and_after_the_close(self):
         self.assertTrue(reports_due(self.WED(10, 5), None))
         self.assertFalse(reports_due(self.WED(12, 0), self.WED(9, 17)))
-        self.assertTrue(reports_due(self.WED(12, 7), self.WED(9, 17)))
+        self.assertFalse(reports_due(self.WED(12, 7), self.WED(9, 17)))  # the exchange is open: prices come first
+        self.assertTrue(reports_due(self.WED(12, 7), self.WED(3, 17)))
+        self.assertTrue(reports_due(self.WED(18, 7), self.WED(15, 13)))
         self.assertTrue(reports_due(self.WED(15, 12), self.WED(14, 0)))  # the day's final prices are out
         self.assertFalse(reports_due(self.WED(15, 25), self.WED(15, 13)))
 
@@ -262,6 +267,24 @@ class Live(unittest.TestCase):
         page = '<a href="displayCompany.php?name=BRACBANK" class="ab1"> BRACBANK </a> </td>' + "".join(f"<td>{v}</td>" for v in ("68.3", "68.4", "67.8", "68.2", "67.9", "0.4"))
         self.assertEqual(read_prices(page, True)["BRACBANK"], [68.3, 67.9])
         self.assertEqual(read_prices(page, False)["BRACBANK"], [68.2, 67.9])
+
+    def test_prices_on_the_home_page(self):
+        cell = "<a href=\"displayCompany.php?name={0}\" class='abhead' target='_top'> {0}{3}{1}{3}<img src='assets/imgs/tkup.gif' border='0'> <br> {2}&nbsp;&nbsp;&nbsp;&nbsp;0.35% </a> <br>"
+        page = cell.format("GP", "231.80", "0.80", "&nbsp;&nbsp;&nbsp;") + cell.format("BRACBANK", "68.10", "-0.20", "&nbsp;") + cell.format("RECKITTBEN", "3,410.50", "0.00", "&nbsp;")
+        self.assertEqual(live.read_ticker(page), {"GP": [231.8, 231.0], "BRACBANK": [68.1, 68.3], "RECKITTBEN": [3410.5, 3410.5]})
+
+    def quick(self, traded):
+        shown = {"prices": {f"S{n}": [10.0, 10.0] for n in range(20)}, "moves": [0, 0, 395]}
+        home = dt.datetime(2026, 12, 30, 11, 0)
+        with mock.patch.object(live, "_newest", return_value=(home, "page")), mock.patch.object(live, "read_home", return_value={"moment": home}), mock.patch.object(live, "read_ticker", return_value=traded):
+            return live.read_quick(shown)
+
+    def test_untraded_shares_keep_their_price_during_the_day(self):
+        _home, prices, moves = self.quick({f"S{n}": [11.0 if n < 9 else 9.0, 10.0] for n in range(12)})
+        self.assertEqual((prices["S0"], prices["S11"], prices["S19"], moves), ([11.0, 10.0], [9.0, 10.0], [10.0, 10.0], [9, 3, 383]))
+
+    def test_home_page_of_another_day_is_refused(self):
+        self.assertRaises(ValueError, self.quick, {f"S{n}": [11.0, 12.0] for n in range(12)})
 
     def test_changed_page_is_refused(self):
         with self.assertRaises(ValueError):

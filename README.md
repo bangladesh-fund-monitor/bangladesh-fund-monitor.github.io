@@ -18,6 +18,7 @@ A new quarter appears once 27 of the 30 funds have reported, or 75 days after th
 Prices are read from the exchange's older site, which moved to old.dse.com.bd on 29 December 2026. The reader names itself as a program and does not pretend to be a browser. Since the move the site has had some faults, and the reader allows for them:
 
 - Its servers do not agree: one is stuck on 10 November 2025, and in the morning another still has the day before. The newest pages are used, and only when both price pages carry the same date and that date is not older than what is already known. Otherwise the last good prices stay, with their date and time.
+- It is slow, and often answers with an error, when trading is busy. So after one full reading in the morning, prices during the day come from its home page alone, which carries the index and every share traded so far. An update gives up after 4 minutes and the next one tries again. New reports are not looked for while the exchange is open.
 - Its open/closed label runs 6 hours late, so that is worked out from Dhaka time.
 - Its closing price archive is slow, so closing prices are saved each evening in the last days of a quarter.
 

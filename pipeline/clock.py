@@ -23,8 +23,13 @@ def trading_day(day):
 
 
 def reports_due(now, checked):
-    """Whether to look for new reports: about every 3 hours, and once after the day's final prices are out."""
+    """Whether to look for new reports: about every 3 hours, and once after the day's final prices are out.
+
+    Not while the exchange is open, unless it has been a long time: it would hold up the prices for several minutes.
+    """
     settled = dt.datetime.combine(now.date(), dt.time(15, 10))
+    if checked and trading_day(now.date()) and FIRST <= now.time() < SHUT:
+        return now - checked >= dt.timedelta(hours=8)
     return checked is None or now - checked >= REPORTS or trading_day(now.date()) and checked < settled <= now
 
 

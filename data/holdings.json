@@ -4695,7 +4695,7 @@ null,
 "EKUSH First Unit Fund": {
 "cash": 23.0498,
 "kind": "text",
-"mark": null,
+"mark": "a0dded0ddeac0183",
 "ok": true,
 "owed": 0.0,
 "rows": {
@@ -4829,7 +4829,7 @@ null,
 "EKUSH Growth Fund": {
 "cash": 12.0429,
 "kind": "text",
-"mark": null,
+"mark": "a54010566c3d9330",
 "ok": true,
 "owed": 0.0,
 "rows": {
@@ -8608,7 +8608,7 @@ null,
 "EKUSH First Unit Fund": {
 "cash": 40.1412,
 "kind": "text",
-"mark": null,
+"mark": "245121cf438d84d5",
 "ok": true,
 "owed": 0.0,
 "rows": {
@@ -8748,7 +8748,7 @@ null,
 "EKUSH Growth Fund": {
 "cash": 8.6704,
 "kind": "text",
-"mark": null,
+"mark": "c89d404d307c96db",
 "ok": true,
 "owed": 0.0,
 "rows": {
@@ -9462,7 +9462,7 @@ null,
 "IDLC Growth Fund": {
 "cash": 58.06,
 "kind": "text",
-"mark": null,
+"mark": "28a97f65bcc8c053",
 "ok": true,
 "owed": 0.0,
 "rows": {

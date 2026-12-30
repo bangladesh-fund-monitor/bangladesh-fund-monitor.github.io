@@ -15,6 +15,8 @@ With each report check, the site also collects the unit price (net asset value) 
 
 Returns count dividends as put back into the fund (`pipeline/returns.py`). VIPB, EDGE and Ekush publish a running figure with dividends, which is used. For the others each dividend is listed in `data/dividends.json` with the document that proves it. When a price falls much more than the market and no dividend explains it, the returns that reach back before that day are held back. The site then looks for the reason itself: it accepts a dividend only if the fall fits either the manager's own running figure (Shanta, CWT, LankaBangla) or a new dividend notice (IDLC, Shahjalal, LankaBangla). For ICL, UCB and Investit a new dividend has to be added to `data/dividends.json` by hand.
 
+The exchange's index archive goes back two years. Older DSEX closes in `data/dsex.json` (weekly, from November 2016 to December 2024) are those LankaBangla prints beside its unit prices; they equal the exchange's on all 310 days both have.
+
 GitHub starts timed jobs late, or skips some, when it is busy. So each run works out what is due (`pipeline/clock.py`), and while the exchange is open each run starts the next one. The timers in `update.yml` start the day (whichever runs in the 3½ hours before the opening waits for it), and take over if that chain is broken. To start an update by hand, open the Actions tab, choose "Update the site" and press "Run workflow".
 
 A new quarter appears once 27 of the 30 funds have reported, or 75 days after the quarter ends.

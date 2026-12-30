@@ -179,8 +179,10 @@ def measure(series, index, end):
     days, market, out = sorted(series), sorted(index), {}
     last = dt.date.fromisoformat(end)
     starts = [(name, back(last, months)) for name, months in PERIODS] + [("ytd", dt.date(last.year - 1, 12, 31))]
+    # before 2025 the index is known once a week, so both sides of a comparison start on a day it is known
+    matched = [d for d in days if value_on(index, market, dt.date.fromisoformat(d), 3)]
     for name, start in starts:
-        first = value_on(series, days, start)
+        first = value_on(series, matched, start) or value_on(series, days, start)
         if first:
             out[name] = [first, start]
     if days and (last - dt.date.fromisoformat(days[0])).days > 200:
@@ -188,7 +190,7 @@ def measure(series, index, end):
     close = value_on(index, market, last)
     result = {}
     for name, ((day, value), start) in out.items():
-        then = value_on(index, market, dt.date.fromisoformat(day))
+        then = value_on(index, market, dt.date.fromisoformat(day), 7)
         result[name] = [round((series[end] / value - 1) * 100, 2), round((close[1] / then[1] - 1) * 100, 2) if then and close else None, day]
     return result
 

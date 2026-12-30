@@ -13,7 +13,7 @@ on:
     - cron: "12,27,42,57 3 * * 0-4"
     - cron: "3-58/5 4-8 * * 0-4"
     - cron: "10,25 9 * * 0-4"
-    - cron: "17 */3 * * *"
+    - cron: "17 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     outputs:
       until: ${{ steps.clock.outputs.until }}
     env:
@@ -101,6 +101,14 @@ jobs:
           path: site
       - id: deploy
         if: steps.clock.outputs.prices_only != 'true' || steps.prices.outputs.ok == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # Now and then GitHub does not find the package it stored a moment before. It is there a little later.
+      - name: Wait before publishing again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
   next:

@@ -11,19 +11,11 @@
   "2026-09-30": 30
  },
  "compared": "2026-12-31",
- "checked": "2026-12-31T16:41",
+ "checked": "2026-12-31T23:19",
  "notes": [
-  "IDLC Growth Fund: no portfolio statements found on https://idlcamc.com/idlc-growth-fund",
-  "EDGE AMC Growth Fund: could not open https://www.edgeamc.com/edge-amc-growth-fund (<urlopen error timed out>)",
-  "EDGE Bangladesh Mutual Fund: could not open https://www.edgeamc.com/edge-bangladesh-mutual-fund (<urlopen error timed out>)",
-  "EDGE Al-Amin Shariah Consumer Fund: could not open https://www.edgeamc.com/edge-alamin-shariah-consumer-fund (<urlopen error timed out>)",
-  "IDLC Balanced Fund: no portfolio statements found on https://idlcamc.com/idlc-balanced-fund",
-  "IDLC Asset Management Shariah Fund: no portfolio statements found on https://idlcamc.com/idlc-am-shariah-fund",
-  "CWT Emerging Bangladesh First Growth Fund: no portfolio statements found on https://www.cwtamc.com/cwt-emerging-bangladesh-first-growth-fund-cwtebfgf/",
-  "CWT Sadharan Bima Growth Fund: no portfolio statements found on https://www.cwtamc.com/cwt-sadharan-bima-growth-fund-cwtsbgf/",
-  "CWT Community Bank Shariah Fund: no portfolio statements found on https://www.cwtamc.com/cwt-community-bank-shariah-fund/",
-  "EDGE AMC Growth Fund: unit prices could not be read (<urlopen error timed out>)",
-  "EDGE Bangladesh Mutual Fund: unit prices could not be read (<urlopen error timed out>)",
-  "EDGE Al-Amin Shariah Consumer Fund: unit prices could not be read (<urlopen error timed out>)"
+  "CWT Sadharan Bima Growth Fund 2026-06-30: a newer file did not pass the checks, so the accepted one stays - 41 rows do not add up: Investment in FDR, Advance, deposit and prepaymen, Other receivables, Preliminary and issue expense ; 255.2 mn of 310 mn does not match the totals printed in the report; the whole fund does not come to the grand total printed in the report; total cost moved from 46 to 310 mn in one quarter",
+  "CWT Emerging Bangladesh First Growth Fund 2026-09-30: a newer file did not pass the checks, so the accepted one stays - 5 rows do not add up: Preliminary and issue expenses, Opening balance of Accumulated, Amortization during the period, Closing balance of accumulated; 174.1 mn of 95 mn does not match the totals printed in the report; the whole fund does not come to the grand total printed in the report",
+  "CWT Sadharan Bima Growth Fund 2026-09-30: a newer file did not pass the checks, so the accepted one stays - only 0 holdings could be read",
+  "CWT Community Bank Shariah Fund 2026-09-30: a newer file did not pass the checks, so the accepted one stays - 13 rows do not add up: Preliminary and issue expenses, Opening balance of accumulated, Amortization during the year, Closing balance of accumulated; 50.0 mn of 50 mn does not match the totals printed in the report; the whole fund does not come to the grand total printed in the report"
  ]
 }

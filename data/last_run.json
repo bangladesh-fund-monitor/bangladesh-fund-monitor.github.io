@@ -11,6 +11,19 @@
   "2026-09-30": 30
  },
  "compared": "2026-12-31",
- "checked": "2026-12-31T08:38",
- "notes": []
+ "checked": "2026-12-31T16:41",
+ "notes": [
+  "IDLC Growth Fund: no portfolio statements found on https://idlcamc.com/idlc-growth-fund",
+  "EDGE AMC Growth Fund: could not open https://www.edgeamc.com/edge-amc-growth-fund (<urlopen error timed out>)",
+  "EDGE Bangladesh Mutual Fund: could not open https://www.edgeamc.com/edge-bangladesh-mutual-fund (<urlopen error timed out>)",
+  "EDGE Al-Amin Shariah Consumer Fund: could not open https://www.edgeamc.com/edge-alamin-shariah-consumer-fund (<urlopen error timed out>)",
+  "IDLC Balanced Fund: no portfolio statements found on https://idlcamc.com/idlc-balanced-fund",
+  "IDLC Asset Management Shariah Fund: no portfolio statements found on https://idlcamc.com/idlc-am-shariah-fund",
+  "CWT Emerging Bangladesh First Growth Fund: no portfolio statements found on https://www.cwtamc.com/cwt-emerging-bangladesh-first-growth-fund-cwtebfgf/",
+  "CWT Sadharan Bima Growth Fund: no portfolio statements found on https://www.cwtamc.com/cwt-sadharan-bima-growth-fund-cwtsbgf/",
+  "CWT Community Bank Shariah Fund: no portfolio statements found on https://www.cwtamc.com/cwt-community-bank-shariah-fund/",
+  "EDGE AMC Growth Fund: unit prices could not be read (<urlopen error timed out>)",
+  "EDGE Bangladesh Mutual Fund: unit prices could not be read (<urlopen error timed out>)",
+  "EDGE Al-Amin Shariah Consumer Fund: unit prices could not be read (<urlopen error timed out>)"
+ ]
 }

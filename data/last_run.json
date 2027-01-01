@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "quarters": [
   "2026-03-31",
   "2026-06-30",
@@ -8,14 +8,12 @@
  "read": {
   "2026-03-31": 30,
   "2026-06-30": 30,
-  "2026-09-30": 30
+  "2026-09-30": 30,
+  "2026-12-31": 0
  },
- "compared": "2026-12-31",
- "checked": "2026-12-31T23:19",
+ "compared": "2027-01-01",
+ "checked": "2027-01-01T06:28",
  "notes": [
-  "CWT Sadharan Bima Growth Fund 2026-06-30: a newer file did not pass the checks, so the accepted one stays - 41 rows do not add up: Investment in FDR, Advance, deposit and prepaymen, Other receivables, Preliminary and issue expense ; 255.2 mn of 310 mn does not match the totals printed in the report; the whole fund does not come to the grand total printed in the report; total cost moved from 46 to 310 mn in one quarter",
-  "CWT Emerging Bangladesh First Growth Fund 2026-09-30: a newer file did not pass the checks, so the accepted one stays - 5 rows do not add up: Preliminary and issue expenses, Opening balance of Accumulated, Amortization during the period, Closing balance of accumulated; 174.1 mn of 95 mn does not match the totals printed in the report; the whole fund does not come to the grand total printed in the report",
-  "CWT Sadharan Bima Growth Fund 2026-09-30: a newer file did not pass the checks, so the accepted one stays - only 0 holdings could be read",
-  "CWT Community Bank Shariah Fund 2026-09-30: a newer file did not pass the checks, so the accepted one stays - 13 rows do not add up: Preliminary and issue expenses, Opening balance of accumulated, Amortization during the year, Closing balance of accumulated; 50.0 mn of 50 mn does not match the totals printed in the report; the whole fund does not come to the grand total printed in the report"
+  "closing prices for 2026-12-31: waiting for the first trading day after it"
  ]
 }

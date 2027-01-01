@@ -12,8 +12,14 @@
   "2026-12-31": 0
  },
  "compared": "2027-01-01",
- "checked": "2027-01-01T06:28",
+ "checked": "2027-01-01T14:12",
  "notes": [
+  "IDLC Growth Fund: no portfolio statements found on https://idlcamc.com/idlc-growth-fund",
+  "IDLC Balanced Fund: no portfolio statements found on https://idlcamc.com/idlc-balanced-fund",
+  "IDLC Asset Management Shariah Fund: no portfolio statements found on https://idlcamc.com/idlc-am-shariah-fund",
+  "CWT Emerging Bangladesh First Growth Fund: no portfolio statements found on https://www.cwtamc.com/cwt-emerging-bangladesh-first-growth-fund-cwtebfgf/",
+  "CWT Sadharan Bima Growth Fund: no portfolio statements found on https://www.cwtamc.com/cwt-sadharan-bima-growth-fund-cwtsbgf/",
+  "CWT Community Bank Shariah Fund: no portfolio statements found on https://www.cwtamc.com/cwt-community-bank-shariah-fund/",
   "closing prices for 2026-12-31: waiting for the first trading day after it"
  ]
 }
